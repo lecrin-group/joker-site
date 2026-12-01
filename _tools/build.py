@@ -6,7 +6,7 @@ HTML を直接直すと、次に実行したとき上書きされるので注意
 import os, sys
 OUT = sys.argv[1]
 SITE = "https://joker.lecrin.biz"
-VER = "20261202b"
+VER = "20261202c"
 CUR = ' aria-current="page"'
 
 # ---- image slots (写真AC が届いたらここを .jpg に差し替える) ----
@@ -41,7 +41,7 @@ IMG = {
   "glasses":  "img/photo/wine-glasses.jpg",
   "whisky":   "img/photo/whisky-shelf.jpg",
   "lesson":   "img/photo/lesson-dealer.jpg",
-  "smile":    "img/photo/store-blackjack.jpg",
+  "smile":    "img/photo/dealer-smile.jpg",
   "welcome":  "img/photo/store-welcome.jpg",
   "welcomesq":"img/photo/dealer-welcome-sq.jpg",
   "avatar":   "img/photo/dealer-avatar.jpg",
@@ -332,7 +332,7 @@ def top():
 <section class="sec lesson" id="lesson">
   <div class="wrap">
     <div class="lesson__box" data-reveal>
-      <figure class="lesson__photo"><img src="{{P}}{IMG['smile']}" alt="笑顔のjokeRのディーラー" loading="lazy" style="object-position:50% 20%"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span><span class="lesson__bubble">私が丁寧に<br>お教えします！</span></figure>
+      <figure class="lesson__photo"><img src="{{P}}{IMG['smile']}" alt="笑顔のjokeRのディーラー" loading="lazy" style="object-position:50% 4%"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span><span class="lesson__bubble">私が丁寧に<br>お教えします！</span></figure>
       <div class="lesson__body">
         <span class="neon lesson__neon">Free Lesson</span>
         <p class="lesson__kicker">FIRST TIME? はじめての方へ</p>

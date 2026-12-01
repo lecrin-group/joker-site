@@ -787,7 +787,7 @@ html{overflow-x:clip}
 .scan{opacity:.6}
 
 /* logo "o" = red/white casino chip image (2026-11-25) */
-.nlogo__chip{background:url(../../img/chip-red.png?v=20261202b) center/contain no-repeat;box-shadow:none;
+.nlogo__chip{background:url(../../img/chip-red.png?v=20261202c) center/contain no-repeat;box-shadow:none;
   filter:drop-shadow(0 0 4px rgba(255,31,69,.9)) drop-shadow(0 0 12px rgba(255,31,69,.6));width:.6em;height:.6em;top:.06em;animation:spin 8s linear infinite}
 .nlogo__chip::after{content:none}
 
@@ -812,7 +812,7 @@ html{overflow-x:clip}
 /* PAGE TOP = casino chip (2026-11-25) */
 .totop{width:70px;height:70px;border-radius:50%;background:none;color:#b3111e;font-family:var(--f-en);font-size:12px;letter-spacing:.08em;line-height:1;
   display:grid;place-items:center;text-align:center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(255,31,69,.45))}
-.totop::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(../../img/chip-red.png?v=20261202b) center/contain no-repeat;transform:rotate(var(--spin,0deg));transition:transform .15s linear}
+.totop::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(../../img/chip-red.png?v=20261202c) center/contain no-repeat;transform:rotate(var(--spin,0deg));transition:transform .15s linear}
 .totop span{position:relative;display:block;font-weight:400}
 .totop span i{display:block;font-style:normal;font-size:15px;margin-bottom:1px}
 .totop:hover::before{animation:chipFlip .7s var(--ease)}
@@ -929,7 +929,7 @@ html{overflow-x:clip}
 .lesson__photo img{width:100%;height:100%;object-fit:cover;object-position:40% 60%;filter:saturate(1.05) contrast(1.05)}
 .lesson__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
 .lesson__badge{position:absolute;z-index:2;right:14px;top:14px;width:108px;height:108px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:url(../../img/chip-red.png?v=20261202b) center/contain no-repeat;color:#fff;transform:rotate(-12deg);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+  background:url(../../img/chip-red.png?v=20261202c) center/contain no-repeat;color:#fff;transform:rotate(-12deg);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
 .lesson__badge b{font-family:var(--f-en);font-size:26px;letter-spacing:.06em;line-height:1;background:#111;padding:4px 8px 3px;border-radius:4px}
 .lesson__badge small{font-size:11px;font-weight:700;margin-top:5px;background:#111;padding:2px 6px;border-radius:3px}
 .lesson__neon{text-align:left;font-size:clamp(34px,4.4vw,52px);margin:0 0 14px -4px;text-shadow:0 0 4px #fff,0 0 12px #ff4f4f,0 0 26px #ff4f4f,0 0 46px #ff4f4f}
