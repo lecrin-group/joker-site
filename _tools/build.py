@@ -6,7 +6,7 @@ HTML を直接直すと、次に実行したとき上書きされるので注意
 import os, sys
 OUT = sys.argv[1]
 SITE = "https://joker.lecrin.biz"
-VER = "20261202a"
+VER = "20261202b"
 CUR = ' aria-current="page"'
 
 # ---- image slots (写真AC が届いたらここを .jpg に差し替える) ----
@@ -41,6 +41,10 @@ IMG = {
   "glasses":  "img/photo/wine-glasses.jpg",
   "whisky":   "img/photo/whisky-shelf.jpg",
   "lesson":   "img/photo/lesson-dealer.jpg",
+  "smile":    "img/photo/store-blackjack.jpg",
+  "welcome":  "img/photo/store-welcome.jpg",
+  "welcomesq":"img/photo/dealer-welcome-sq.jpg",
+  "avatar":   "img/photo/dealer-avatar.jpg",
   "tequila":  "img/photo/tequila.jpg",
   "lamp":     "img/photo/pendant-lamp.jpg",
   "barrl":    "img/photo/store-bar-roulette.jpg",
@@ -48,6 +52,7 @@ IMG = {
 
 NAV = [  # (path, EN, JP, in side nav)
   ("", "HOME", "ホーム", True),
+  ("beginner/", "FIRST TIME", "はじめての方へ", True),
   ("system/", "SYSTEM", "料金システム", True),
   ("menu/", "MENU", "フード・ドリンク", True),
   ("casino-games/", "CASINO GAMES", "ゲーム解説", True),
@@ -215,12 +220,14 @@ def footer(P, u):
   </div>
 </footer>'''
 
-def phead(en, jp, img, crumbs, tint="tint-red"):
+def phead(en, jp, img, crumbs, tint="tint-red", video=False):
     cr = '<a href="{P}">HOME</a>' + "".join(f'<span>/</span>{c}' for c in crumbs)
     words = en.split(" ")
+    vid = f'<video class="phead__video" muted loop playsinline autoplay preload="auto" poster="{{P}}{IMG[img]}" data-wide="{{P}}img/video/hero-wide.mp4" data-tall="{{P}}img/video/hero-tall.mp4" aria-hidden="true"></video>'
+    bg = vid if video else f'<img src="{{P}}{IMG[img]}" alt="">'
     en_html = " ".join(f'<span class="o">{w}</span>' if i % 2 else w for i, w in enumerate(words))
     return f'''<header class="phead">
-  <div class="phead__bg stripe {tint}"><img src="{{P}}{IMG[img]}" alt=""></div>
+  <div class="phead__bg stripe {tint}">{bg}</div>
   <div class="phead__shade"></div>
   <div class="phead__in wrap"><h1><span class="phead__en">{en_html}</span><br><span class="phead__jp">{jp}</span></h1></div>
 </header>
@@ -236,7 +243,7 @@ GAME_SVG = {
 
 def top():
     pickups = [
-      ("#lesson","FREE LESSON","初心者講習 無料","ルールを知らなくても大丈夫。在籍ディーラーが基本から無料で教えます。", f'<img src="{{P}}{IMG["lesson"]}" alt="ディーラーがゲームを説明する手元" loading="lazy">', "#ff4f4f"),
+      ("beginner/","FREE LESSON","初心者講習 無料","「私が丁寧にお教えします！」ルールを知らなくても大丈夫。", f'<img src="{{P}}{IMG["welcome"]}" alt="笑顔で迎えるjokeRのディーラー" loading="lazy" style="object-position:50% 25%">', "#ff4f4f"),
       ("system/#student","STUDENT","期間限定　学割（22歳以下）","平日19時まで。2,000円で10,000 Point＋ワンドリンク付き。", '<div class="pk__art" style="--nc:#ffd23f"><b>学割</b><span>WEEKDAY ～19:00 / UNDER 22</span></div>', "#ffd23f"),
       ("system/#ladies","LADIES","女性限定　飲み放題付きプラン","2,000円で10,000 Point＋飲み放題。女性ひとりでも気軽に。", '<div class="pk__art" style="--nc:#ff4fd8"><b>女性限定</b><span>CHIPS + FREE DRINK</span></div>', "#ff4fd8"),
       ("#party","PARTY","お誕生日・二次会・貸切","お祝い事のお手伝い、各種貸切パーティーも承ります。", f'<img src="{{P}}{IMG["cake"]}" alt="お誕生日のデザートプレート" loading="lazy">', "#3ee8ff"),
@@ -281,7 +288,11 @@ def top():
     <p class="hero__tag"><span>初心者講習 <b>無料</b>！ルールを忘れても大丈夫</span></p>
     <p class="hero__sub">立川駅南口 徒歩3分 ／ AMUSEMENT CASINO BAR jokeR</p>
   </div>
-  <a class="hero__first" href="#lesson"><span><b>FREE LESSON</b><small>はじめての方は講習無料</small></span><i>›</i></a>
+  <a class="hero__lesson" href="{{P}}beginner/" aria-label="初心者講習無料 はじめての方へ">
+    <span class="hl__face"><img src="{{P}}{IMG['avatar']}" alt="" decoding="async"></span>
+    <span class="hl__bubble">私が丁寧に<br>お教えします！</span>
+    <span class="hl__txt"><small>FREE LESSON</small><b>初心者講習<em>無料</em></b><i>大学生・女性のお客様も多いです<span>›</span></i></span>
+  </a>
   <span class="scroll-cue">SCROLL</span>
 </section>
 
@@ -321,18 +332,18 @@ def top():
 <section class="sec lesson" id="lesson">
   <div class="wrap">
     <div class="lesson__box" data-reveal>
-      <figure class="lesson__photo"><img src="{{P}}{IMG['lesson']}" alt="ディーラーがテーブルでゲームを説明する手元" loading="lazy"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span></figure>
+      <figure class="lesson__photo"><img src="{{P}}{IMG['smile']}" alt="笑顔のjokeRのディーラー" loading="lazy" style="object-position:50% 20%"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span><span class="lesson__bubble">私が丁寧に<br>お教えします！</span></figure>
       <div class="lesson__body">
         <span class="neon lesson__neon">Free Lesson</span>
         <p class="lesson__kicker">FIRST TIME? はじめての方へ</p>
         <h2 class="lesson__h">初心者の方は、<br>講習<em>無料</em>。</h2>
-        <p class="lesson__lead">ルールを知らなくても大丈夫。在籍ディーラーが、ゲームの流れや遊び方を基本から丁寧に教えます。はじめての方も、ルールを忘れてしまった方も、お気軽にお声がけください。</p>
+        <p class="lesson__lead">ルールを知らなくても大丈夫。<strong class="hl">私が丁寧にお教えします！</strong>最近では、大学生や女性のお連れ様のご来店も多いです。ぜひお越しください。<span class="lesson__sign">— jokeR ディーラー</span></p>
         <ol class="lesson__steps">
           <li><b>01</b><span>講習は無料<small>初心者のお客様は、無料で講習を受けられます。</small></span></li>
           <li><b>02</b><span>ディーラーが基本から<small>ディーラー講師の資格を持ったディーラーがご案内します。</small></span></li>
           <li><b>03</b><span>覚えたら、そのまま遊べる<small>ブラックジャック・バカラ・ポーカー・ルーレットから選べます。</small></span></li>
         </ol>
-        <div class="btns lesson__btns"><a class="btn nbtn" href="{{P}}casino-games/">ゲームのルールを見る</a><a class="btn" href="{{P}}system/">料金システム</a></div>
+        <div class="btns lesson__btns"><a class="btn nbtn" href="{{P}}beginner/">はじめての方へ</a><a class="btn" href="{{P}}system/">料金システム</a></div>
       </div>
     </div>
   </div>
@@ -486,6 +497,64 @@ def access_block():
         <div class="btns" style="justify-content:flex-start;margin-top:26px"><a class="btn-line" href="{MAP_LINK}" target="_blank" rel="noopener"><span>GOOGLE MAP<small>大きな地図で見る</small></span></a></div>
       </div>
     </div>'''
+
+# ===================================================== BEGINNER（はじめての方へ）
+def beginner():
+    body = phead("FIRST TIME", "はじめての方へ　初心者講習 無料", "welcome", ["FIRST TIME"], "tint-red", video=True) + f'''
+<section class="sec" style="padding-top:50px">
+  <div class="wrap">
+    <div class="msg" data-reveal>
+      <figure class="msg__photo"><img src="{{P}}{IMG['smile']}" alt="笑顔のjokeRのディーラー" style="object-position:50% 18%"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span></figure>
+      <div class="msg__body">
+        <span class="neon lesson__neon">Welcome!</span>
+        <p class="lesson__kicker">MESSAGE FROM DEALER</p>
+        <h2 class="lesson__h">私が丁寧に<br>お<em>教え</em>します！</h2>
+        <p class="lesson__lead">カジノのルールを知らなくても、忘れてしまっても大丈夫。初心者のお客様は、無料で講習を受けられます。</p>
+        <p class="lesson__lead" style="margin-top:12px">最近では、<strong class="hl">大学生や女性のお連れ様</strong>のご来店も多いです。ぜひお越しください。<span class="lesson__sign">— jokeR ディーラー</span></p>
+      </div>
+    </div>
+
+    <div class="block" style="margin-top:80px">
+      <h2 class="h2" data-reveal>初心者講習は無料 <small>FREE LESSON</small></h2>
+      <ol class="lesson__steps lesson__steps--row" data-reveal>
+        <li><b>01</b><span>講習は無料<small>初心者のお客様は、無料で講習を受けられます。</small></span></li>
+        <li><b>02</b><span>ディーラーが基本から<small>ディーラー講師の資格を持ったディーラーが、ゲームの流れや遊び方をご案内します。</small></span></li>
+        <li><b>03</b><span>覚えたら、そのまま遊べる<small>ブラックジャック・バカラ・ポーカー・ルーレットから選べます。</small></span></li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <h2 class="h2" data-reveal>店内の様子 <small>INSIDE jokeR</small></h2>
+      <div class="bgal">
+        <figure class="bgal__a wipe" data-reveal><img src="{{P}}{IMG['table']}" alt="ディーラーとお客様がテーブルで遊ぶ様子" loading="lazy"><figcaption>女性同士でも気軽に</figcaption></figure>
+        <figure class="bgal__b wipe" data-reveal data-delay=".1"><img src="{{P}}{IMG['welcome']}" alt="笑顔で迎えるディーラー" loading="lazy" style="object-position:50% 25%"><figcaption>笑顔でお迎えします</figcaption></figure>
+        <figure class="bgal__c wipe" data-reveal data-delay=".2"><img src="{{P}}{IMG['dealer']}" alt="カードを配るディーラー" loading="lazy"><figcaption>ルールはその場で</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="h2" data-reveal>はじめての方におすすめ <small>PLAN</small></h2>
+      <div class="fd__info" style="margin-top:0">
+        <a class="fd__card bplan" href="{{P}}system/#student" data-reveal><h3>STUDENT<small>期間限定　学割</small></h3><p class="big">平日19時まで・22歳以下　<em>2,000円</em>で10,000 Point＋ワンドリンク</p><span class="pk__go">MORE <i>→</i></span></a>
+        <a class="fd__card bplan" href="{{P}}system/#ladies" data-reveal data-delay=".1"><h3>LADIES<small>女性限定</small></h3><p class="big"><em>2,000円</em>で10,000 Point＋飲み放題。女性ひとりでも、お友だちとでも。</p><span class="pk__go">MORE <i>→</i></span></a>
+      </div>
+      <p class="notice" style="margin-top:24px">当店はゲームカジノのため、換金や景品交換は行っておりません。</p>
+    </div>
+
+    <div class="block">
+      <h2 class="h2" data-reveal>予習したい方は <small>HOW TO PLAY</small></h2>
+      <p data-reveal>読まなくても大丈夫ですが、先にルールを見ておきたい方はこちら。</p>
+      <div class="btns" style="justify-content:flex-start" data-reveal><a class="btn-line" href="{{P}}casino-games/black-jack/"><span>BLACKJACK<small>ブラックジャック</small></span></a><a class="btn-line" href="{{P}}casino-games/baccarat/"><span>BACCARAT<small>バカラ</small></span></a><a class="btn-line" href="{{P}}casino-games/texas-holdem/"><span>POKER<small>テキサス・ホールデム</small></span></a></div>
+    </div>
+
+    <div class="block bcta nbox" style="--nc:#06e36a" data-reveal>
+      <p class="pop" style="font-size:clamp(22px,3vw,32px)">ご予約・ご質問は<br class="sp">お気軽に！</p>
+      <div class="bcta__btns"><a class="lineb" href="{LINE_URL}" target="_blank" rel="noopener">{IC_LINE} 公式LINEで聞く</a><a class="xb" href="tel:{TEL}">{IC_TEL} {TEL}</a></div>
+      <p class="note">立川駅南口 徒歩3分　<a class="ul" href="{{P}}access/">アクセス</a></p>
+    </div>
+  </div>
+</section>'''
+    layout("beginner/", "はじめての方へ｜初心者講習 無料", "立川 jokeR（ジョーカー）がはじめての方へ。初心者のお客様は、在籍ディーラーの講習を無料で受けられます。大学生や女性のお客様も多いアミューズメントカジノバーです。学割・女性限定プランもご用意。", body, og="img/photo/store-welcome.jpg")
 
 # ===================================================== SYSTEM
 def system():
@@ -755,12 +824,22 @@ def access():
 
 # ===================================================== RECRUIT
 def recruit():
-    body = phead("RECRUIT", "キャスト・スタッフ募集", "dealer", ["RECRUIT"], "tint-red") + f'''
+    body = phead("RECRUIT", "キャスト・スタッフ募集", "welcome", ["RECRUIT"], "tint-red", video=True) + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <div class="block">
       <p class="pop" data-reveal style="font-size:clamp(24px,3.6vw,42px);text-align:center">おしゃれな空間で、<br class="sp">やり甲斐のある仕事を<br>してみませんか？</p>
       <p data-reveal style="text-align:center;margin-top:16px">アミューズメントカジノ jokeR では、スタッフを募集しております。</p>
+    </div>
+    <div class="msg msg--rev block" data-reveal>
+      <figure class="msg__photo"><img src="{{P}}{IMG['welcome']}" alt="jokeRで働く女性ディーラー" style="object-position:50% 20%"></figure>
+      <div class="msg__body">
+        <span class="neon lesson__neon">Join us!</span>
+        <p class="lesson__kicker">DEALER WANTED</p>
+        <h2 class="lesson__h">未経験から、<br><em>ディーラー</em>デビュー。</h2>
+        <p class="lesson__lead">カードを触ったことがなくても大丈夫。資格を持った当店講師が、基本から丁寧に教えます。</p>
+        <p class="lesson__lead" style="margin-top:12px">最近では、<strong class="hl">大学生や女性のお客様</strong>のご来店も多く、明るい雰囲気のお店です。ピアス・ネイル・髪色も自由。週1回からOKです。</p>
+      </div>
     </div>
     <div class="block">
       <h2 class="h2" data-reveal>時給 <small>JOBS</small></h2>
@@ -824,9 +903,9 @@ def notfound():
     layout("", "ページが見つかりません", "お探しのページは見つかりませんでした。", body)
     os.replace(os.path.join(OUT, "index.html"), os.path.join(OUT, "404.html"))
 
-notfound(); top(); system(); menu(); games(); blackjack(); baccarat(); holdem(); dealer(); access(); recruit(); contact()
+notfound(); top(); beginner(); system(); menu(); games(); blackjack(); baccarat(); holdem(); dealer(); access(); recruit(); contact()
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-paths = ["", "system/", "menu/", "casino-games/", "casino-games/black-jack/", "casino-games/baccarat/", "casino-games/texas-holdem/", "profile/", "access/", "recruit/", "contact/"]
+paths = ["", "beginner/", "system/", "menu/", "casino-games/", "casino-games/black-jack/", "casino-games/baccarat/", "casino-games/texas-holdem/", "profile/", "access/", "recruit/", "contact/"]
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in paths) + "</urlset>\n")
 print("built")
 import re
