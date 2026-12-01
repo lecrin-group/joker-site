@@ -6,7 +6,7 @@ HTML を直接直すと、次に実行したとき上書きされるので注意
 import os, sys
 OUT = sys.argv[1]
 SITE = "https://joker.lecrin.biz"
-VER = "20261202c"
+VER = "20261202d"
 CUR = ' aria-current="page"'
 
 # ---- image slots (写真AC が届いたらここを .jpg に差し替える) ----
@@ -185,7 +185,7 @@ def layout(path, title, desc, body, top=False, og="img/photo/store-table.jpg"):
 '''
     # 画像・動画の URL に版番号を付けて、スマホに古い画像が残らないようにする
     import re as _re
-    html = _re.sub(r'((?:src|srcset|poster|data-wide|data-tall)="[^"?]*?\.(?:jpg|jpeg|png|webp|svg|mp4))"', r'\1?v=' + VER + '"', html)
+    html = _re.sub(r'((?:src|srcset|poster|data-wide|data-tall|data-src)="[^"?]*?\.(?:jpg|jpeg|png|webp|svg|mp4))"', r'\1?v=' + VER + '"', html)
     d = os.path.join(OUT, path)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
@@ -221,9 +221,10 @@ def footer(P, u):
 </footer>'''
 
 def phead(en, jp, img, crumbs, tint="tint-red", video=False):
+    vname = video if isinstance(video, str) else "hero"
     cr = '<a href="{P}">HOME</a>' + "".join(f'<span>/</span>{c}' for c in crumbs)
     words = en.split(" ")
-    vid = f'<video class="phead__video" muted loop playsinline autoplay preload="auto" poster="{{P}}{IMG[img]}" data-wide="{{P}}img/video/hero-wide.mp4" data-tall="{{P}}img/video/hero-tall.mp4" aria-hidden="true"></video>'
+    vid = f'<video class="phead__video" muted loop playsinline autoplay preload="auto" poster="{{P}}{IMG[img]}" data-wide="{{P}}img/video/{vname}-wide.mp4" data-tall="{{P}}img/video/{vname}-tall.mp4" aria-hidden="true"></video>'
     bg = vid if video else f'<img src="{{P}}{IMG[img]}" alt="">'
     en_html = " ".join(f'<span class="o">{w}</span>' if i % 2 else w for i, w in enumerate(words))
     return f'''<header class="phead">
@@ -271,10 +272,21 @@ def top():
 <section class="hero" aria-label="メインビジュアル">
   <div class="hero__media">
     <div class="hero__slide is-on"><video class="hero__video" muted loop playsinline autoplay preload="auto" poster="{{P}}{IMG['table']}" data-wide="{{P}}img/video/hero-wide.mp4" data-tall="{{P}}img/video/hero-tall.mp4" aria-hidden="true"></video></div>
+    <div class="hero__slide hero__slide--promo"><video muted loop playsinline preload="none" poster="{{P}}{IMG['smile']}" data-wide="{{P}}img/video/lesson-wide.mp4" data-tall="{{P}}img/video/lesson-tall.mp4" aria-hidden="true"></video></div>
     <div class="hero__slide"><picture><source media="(max-width:767px) and (orientation:portrait)" srcset="{{P}}img/photo/hero-2-tall.jpg"><img src="{{P}}img/photo/hero-2-wide.jpg" alt="テーブルに置かれたエースのカードとチップ" decoding="async" style="object-position:30% 60%"></picture></div>
     <div class="hero__slide"><picture><source media="(max-width:767px) and (orientation:portrait)" srcset="{{P}}img/photo/hero-3-tall.jpg"><img src="{{P}}img/photo/hero-3-wide.jpg" alt="ネオンに照らされたバーのボトル棚" decoding="async"></picture></div>
   </div>
   <div class="hero__shade"></div>
+  <a class="hero__promo" href="{{P}}beginner/" aria-label="初心者大歓迎 初心者講習無料 はじめての方へ" tabindex="-1">
+    <span class="hp__card"><video muted loop playsinline preload="none" data-src="{{P}}img/video/lesson-tall.mp4" poster="{{P}}{IMG['smile']}" aria-hidden="true"></video><span class="hp__bubble">私が丁寧に<br>お教えします！</span></span>
+    <span class="hp__txt">
+      <span class="hp__neon">Welcome Beginners!</span>
+      <b class="hp__big">初心者<br>大歓迎！</b>
+      <span class="hp__free">初心者講習 <em>無料</em></span>
+      <span class="hp__sub">ルールを知らなくても大丈夫。ディーラーが基本から丁寧に教えます。</span>
+      <span class="hp__btn">はじめての方へ <i>→</i></span>
+    </span>
+  </a>
   <div class="fx" aria-hidden="true">
     <span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span><span class="beam b4"></span>
     <span class="laser l1"></span><span class="laser l2"></span><span class="laser l3"></span>
@@ -291,7 +303,7 @@ def top():
   <a class="hero__lesson" href="{{P}}beginner/" aria-label="初心者講習無料 はじめての方へ">
     <span class="hl__face"><img src="{{P}}{IMG['avatar']}" alt="" decoding="async"></span>
     <span class="hl__bubble">私が丁寧に<br>お教えします！</span>
-    <span class="hl__txt"><small>FREE LESSON</small><b>初心者講習<em>無料</em></b><i>大学生・女性のお客様も多いです<span>›</span></i></span>
+    <span class="hl__txt"><small>FREE LESSON</small><b>初心者講習<em>無料</em></b><i>初心者大歓迎！はじめての方へ<span>›</span></i></span>
   </a>
   <span class="scroll-cue">SCROLL</span>
 </section>
@@ -336,7 +348,7 @@ def top():
       <div class="lesson__body">
         <span class="neon lesson__neon">Free Lesson</span>
         <p class="lesson__kicker">FIRST TIME? はじめての方へ</p>
-        <h2 class="lesson__h">初心者の方は、<br>講習<em>無料</em>。</h2>
+        <h2 class="lesson__h">初心者大歓迎！<br>講習は<em>無料</em>。</h2>
         <p class="lesson__lead">ルールを知らなくても大丈夫。<strong class="hl">私が丁寧にお教えします！</strong>最近では、大学生や女性のお連れ様のご来店も多いです。ぜひお越しください。<span class="lesson__sign">— jokeR ディーラー</span></p>
         <ol class="lesson__steps">
           <li><b>01</b><span>講習は無料<small>初心者のお客様は、無料で講習を受けられます。</small></span></li>
@@ -500,7 +512,7 @@ def access_block():
 
 # ===================================================== BEGINNER（はじめての方へ）
 def beginner():
-    body = phead("FIRST TIME", "はじめての方へ　初心者講習 無料", "welcome", ["FIRST TIME"], "tint-red", video=True) + f'''
+    body = phead("FIRST TIME", "初心者大歓迎！　初心者講習 無料", "smile", ["FIRST TIME"], "tint-red", video="lesson") + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <div class="msg" data-reveal>

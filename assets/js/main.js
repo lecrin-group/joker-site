@@ -65,7 +65,9 @@
     var pick = function () { return window.innerWidth < 768 && window.innerHeight > window.innerWidth ? hv.dataset.tall : hv.dataset.wide; };
     if (reduce) { hv.removeAttribute("autoplay"); return; }
     hv.src = pick();
-    var p = hv.play(); if (p && p.catch) p.catch(function () {});
+    var sl0 = hv.closest(".hero__slide");
+    if (sl0 && !sl0.classList.contains("is-on")) { hv.preload = "none"; }  /* 見えていないスライドの動画は、出番が来るまで読まない */
+    else { var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
     var last = hv.src;
     window.addEventListener("resize", function () {
       var n = pick(); if (n && hv.src.indexOf(n.replace(/^\.\.\//g, "")) === -1 && n !== last) { last = n; hv.src = n; hv.play().catch(function () {}); }
@@ -76,6 +78,9 @@
   var slides = document.querySelectorAll(".hero__slide");
   if (slides.length > 1) {
     var dotsBox = document.querySelector(".hero__dots");
+    var heroEl = document.querySelector(".hero");
+    var promoCard = document.querySelector(".hero__promo video");
+    var promoLink = document.querySelector(".hero__promo");
     var cur = 0, timer;
     var dots = [];
     slides.forEach(function (_, i) {
@@ -90,10 +95,18 @@
       var img = slides[cur].querySelector("img");
       if (img) { img.style.animation = "none"; void img.offsetWidth; img.style.animation = ""; }
       slides[cur].classList.add("is-on"); dots[cur] && dots[cur].classList.add("is-on");
-      slides.forEach(function (sl, i) {
-        var v = sl.querySelector("video");
-        if (!v) return;
-        if (i === cur && !reduce) { try { v.currentTime = 0; } catch (e) {} var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); }
+      var promo = slides[cur].classList.contains("hero__slide--promo");
+      heroEl && heroEl.classList.toggle("is-promo", promo);
+      promoLink && promoLink.setAttribute("tabindex", promo ? "0" : "-1");
+      var vids = [];
+      slides.forEach(function (sl, i) { sl.querySelectorAll("video").forEach(function (v) { vids.push([v, i === cur]); }); });
+      if (promoCard) {
+        if (promo && !promoCard.src && promoCard.dataset.src) promoCard.src = promoCard.dataset.src;
+        vids.push([promoCard, promo]);
+      }
+      vids.forEach(function (pair) {
+        var v = pair[0];
+        if (pair[1] && !reduce) { try { v.currentTime = 0; } catch (e) {} var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); }
         else { v.pause(); }
       });
     }
