@@ -787,7 +787,7 @@ html{overflow-x:clip}
 .scan{opacity:.6}
 
 /* logo "o" = red/white casino chip image (2026-11-25) */
-.nlogo__chip{background:url(../../img/chip-red.png?v=20261127c) center/contain no-repeat;box-shadow:none;
+.nlogo__chip{background:url(../../img/chip-red.png?v=20261202a) center/contain no-repeat;box-shadow:none;
   filter:drop-shadow(0 0 4px rgba(255,31,69,.9)) drop-shadow(0 0 12px rgba(255,31,69,.6));width:.6em;height:.6em;top:.06em;animation:spin 8s linear infinite}
 .nlogo__chip::after{content:none}
 
@@ -812,7 +812,7 @@ html{overflow-x:clip}
 /* PAGE TOP = casino chip (2026-11-25) */
 .totop{width:70px;height:70px;border-radius:50%;background:none;color:#b3111e;font-family:var(--f-en);font-size:12px;letter-spacing:.08em;line-height:1;
   display:grid;place-items:center;text-align:center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(255,31,69,.45))}
-.totop::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(../../img/chip-red.png?v=20261127c) center/contain no-repeat;transform:rotate(var(--spin,0deg));transition:transform .15s linear}
+.totop::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(../../img/chip-red.png?v=20261202a) center/contain no-repeat;transform:rotate(var(--spin,0deg));transition:transform .15s linear}
 .totop span{position:relative;display:block;font-weight:400}
 .totop span i{display:block;font-style:normal;font-size:15px;margin-bottom:1px}
 .totop:hover::before{animation:chipFlip .7s var(--ease)}
@@ -916,3 +916,35 @@ html{overflow-x:clip}
   .is-menu .menu__list a:not(.is-flash) b{animation:menuWave 6s ease-in-out calc(1.2s + var(--i,0) * .12s) infinite}
   .is-menu .menu__list a:not(.is-flash) small{animation:menuWaveSub 6s ease-in-out calc(1.2s + var(--i,0) * .12s) infinite}
 }
+
+/* ===== 初心者講習 無料（FREE LESSON） 2026-12-02 ===== */
+.hl{font-weight:900;color:var(--n-yellow);text-shadow:0 0 8px rgba(255,210,63,.55)}
+.hero__tag b{color:var(--n-yellow);text-shadow:0 0 6px var(--n-yellow),0 0 14px var(--n-yellow);font-size:1.15em}
+.lesson{position:relative;padding-top:30px}
+.lesson__box{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(26px,4vw,60px);align-items:center;
+  padding:clamp(18px,3vw,36px);border-radius:22px;background:rgba(14,12,22,.72);
+  box-shadow:inset 0 0 0 2px rgba(255,79,79,.9),0 0 26px rgba(255,79,79,.45),inset 0 0 40px rgba(255,79,79,.12)}
+.lesson__box>*{min-width:0}
+.lesson__photo{position:relative;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.lesson__photo img{width:100%;height:100%;object-fit:cover;object-position:40% 60%;filter:saturate(1.05) contrast(1.05)}
+.lesson__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.lesson__badge{position:absolute;z-index:2;right:14px;top:14px;width:108px;height:108px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:url(../../img/chip-red.png?v=20261202a) center/contain no-repeat;color:#fff;transform:rotate(-12deg);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.lesson__badge b{font-family:var(--f-en);font-size:26px;letter-spacing:.06em;line-height:1;background:#111;padding:4px 8px 3px;border-radius:4px}
+.lesson__badge small{font-size:11px;font-weight:700;margin-top:5px;background:#111;padding:2px 6px;border-radius:3px}
+.lesson__neon{text-align:left;font-size:clamp(34px,4.4vw,52px);margin:0 0 14px -4px;text-shadow:0 0 4px #fff,0 0 12px #ff4f4f,0 0 26px #ff4f4f,0 0 46px #ff4f4f}
+.lesson__kicker{font-family:var(--f-en);letter-spacing:.18em;font-size:13px;color:var(--n-cyan);text-shadow:0 0 6px var(--n-cyan)}
+.lesson__h{font-family:var(--f-jp);font-weight:900;font-size:clamp(28px,3.6vw,46px);line-height:1.3;margin:8px 0 16px}
+.lesson__h em{font-style:normal;color:var(--n-yellow);text-shadow:0 0 6px var(--n-yellow),0 0 20px rgba(255,210,63,.7);font-size:1.18em}
+.lesson__lead{line-height:1.9}
+.lesson__steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.lesson__steps li{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.lesson__steps b{font-family:var(--f-en);font-size:24px;line-height:1;color:#ff4f4f;text-shadow:0 0 8px #ff4f4f;flex:0 0 32px;text-align:center}
+.lesson__steps span{font-weight:700;display:flex;flex-direction:column;gap:2px}
+.lesson__steps small{font-weight:400;font-size:13px;color:var(--mute)}
+.lesson__btns{justify-content:flex-start;margin-top:22px}
+.lesson__note{box-shadow:inset 0 0 0 2px rgba(255,79,79,.85),0 0 18px rgba(255,79,79,.35)}
+.lesson__note em{font-style:normal;color:var(--n-yellow);text-shadow:0 0 6px var(--n-yellow)}
+@media (max-width:900px){.lesson__box{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.lesson__badge{width:84px;height:84px;right:10px;top:10px}.lesson__badge b{font-size:20px}.lesson__badge small{font-size:10px}
+  .lesson__btns .btn{min-width:0;width:100%;padding-left:20px;padding-right:44px}}

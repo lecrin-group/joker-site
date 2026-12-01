@@ -41,7 +41,8 @@
 | poker | royal-flush.jpg（640px と小さめ） | ポーカー区画・ルールページ |
 | highball | cocktails.jpg | FOOD & DRINK の大きい写真 |
 | shelf | bar-bottles.jpg | NEWS 欄・メニューの見出し |
-| baccarat | **仮の画像のまま** | バカラ区画・ルールページ。候補：写真AC https://www.photo-ac.com/main/detail/875317 |
+| baccarat | store-dealing.jpg（店内） | バカラ区画・ルールページ |
+| lesson | lesson-dealer.jpg（BANK の台で説明する手） | トップの「初心者講習 無料」・PICK UP |
 
 旧サイトの写真（`img/orig/`）から切り出して使っているもの：店内のルーレットとバーカウンター、料理6枚、お祝いプレート・ワイン（`img/photo/`）。どれも小さく画質が低いので、撮影できたら差し替えたい。
 
@@ -54,6 +55,8 @@
 
 ## これまで
 
+- 2026-12-02 初心者の無料講習をはっきり書いた（課題 No.14）。トップの PICK UP の上に「Free Lesson／初心者の方は、講習無料。」の区画（`#lesson`）を追加。ヒーローのタグと左下ボタン（FREE LESSON）、紹介文、Select の文、PICK UP の1枚目、料金システム・ゲーム解説ページにも「講習無料」を入れた。meta description にも追加。講習の時間・予約の要否はお店に未確認なので書いていない
+- 2026-12-02 ナギサが旧サイトなどから集めた店内写真15枚を入れた（元は `img/orig/2026-12/`）。差し替え：ルーレット（roulette-wheel）・料金ページのバーカウンター（bar-counter）・トップのドリンクの小さい写真2枚（wine-glasses・whisky-shelf）。新しく使用：講習区画（lesson-dealer）・PICK UP の BAR（tequila）・メニューの見出し（pendant-lamp）・アクセスの見出し（store-bar-roulette）。ディーラーの手元とチップの写真（元 13.jpg）は台に他社のロゴが写っているので使っていない
 - 2026-11-27 メニューの光のウェーブをさらに半分にした（最初の25%の強さ。ナギサ「もう半分ぐらい弱く」）
 - 2026-11-27 メニューの光のウェーブが強すぎたので、光の強さを半分にした（ナギサ「50%に抑えて」）。タップで光る演出はそのまま
 - 2026-11-27 スマホのハンバーガーメニューを開いている間、6秒に1回、HOME〜CONTACT の文字が上から下へ順に光る「光のウェーブ」を足した（タップで光る演出と同じ色・光り方。style.css の menuWave）。間隔は 6s、1段ずつのずれは .12s

@@ -6,12 +6,12 @@ HTML を直接直すと、次に実行したとき上書きされるので注意
 import os, sys
 OUT = sys.argv[1]
 SITE = "https://joker.lecrin.biz"
-VER = "20261127c"
+VER = "20261202a"
 CUR = ' aria-current="page"'
 
 # ---- image slots (写真AC が届いたらここを .jpg に差し替える) ----
 IMG = {
-  "roulette": "img/ph/roulette.svg",
+  "roulette": "img/photo/roulette-wheel.jpg",
   "dealer":   "img/photo/store-shuffle.jpg",
   "blackjack":"img/photo/bet-chips.jpg",
   "baccarat": "img/photo/store-dealing.jpg",
@@ -27,8 +27,8 @@ IMG = {
   "table":    "img/photo/store-table.jpg",
   "shelf":    "img/photo/bar-bottles.jpg",
   "cocktail2":"img/photo/chips-dice.jpg",
-  "store":    "img/photo/store-roulette.jpg",
-  "bar":      "img/photo/store-bar.jpg",
+  "store":    "img/photo/roulette-wheel.jpg",
+  "bar":      "img/photo/bar-counter.jpg",
   "cake":     "img/photo/party-cake.jpg",
   "wine":     "img/photo/party-wine.jpg",
   "bottles":  "img/photo/party-bottles.jpg",
@@ -38,8 +38,12 @@ IMG = {
   "sausage":  "img/photo/food-sausage.jpg",
   "pizza":    "img/photo/food-pizza.jpg",
   "veg":      "img/photo/food-veg.jpg",
-  "glasses":  "img/photo/drink-glasses.jpg",
-  "whisky":   "img/photo/drink-whisky.jpg",
+  "glasses":  "img/photo/wine-glasses.jpg",
+  "whisky":   "img/photo/whisky-shelf.jpg",
+  "lesson":   "img/photo/lesson-dealer.jpg",
+  "tequila":  "img/photo/tequila.jpg",
+  "lamp":     "img/photo/pendant-lamp.jpg",
+  "barrl":    "img/photo/store-bar-roulette.jpg",
 }
 
 NAV = [  # (path, EN, JP, in side nav)
@@ -232,10 +236,11 @@ GAME_SVG = {
 
 def top():
     pickups = [
+      ("#lesson","FREE LESSON","初心者講習 無料","ルールを知らなくても大丈夫。在籍ディーラーが基本から無料で教えます。", f'<img src="{{P}}{IMG["lesson"]}" alt="ディーラーがゲームを説明する手元" loading="lazy">', "#ff4f4f"),
       ("system/#student","STUDENT","期間限定　学割（22歳以下）","平日19時まで。2,000円で10,000 Point＋ワンドリンク付き。", '<div class="pk__art" style="--nc:#ffd23f"><b>学割</b><span>WEEKDAY ～19:00 / UNDER 22</span></div>', "#ffd23f"),
       ("system/#ladies","LADIES","女性限定　飲み放題付きプラン","2,000円で10,000 Point＋飲み放題。女性ひとりでも気軽に。", '<div class="pk__art" style="--nc:#ff4fd8"><b>女性限定</b><span>CHIPS + FREE DRINK</span></div>', "#ff4fd8"),
       ("#party","PARTY","お誕生日・二次会・貸切","お祝い事のお手伝い、各種貸切パーティーも承ります。", f'<img src="{{P}}{IMG["cake"]}" alt="お誕生日のデザートプレート" loading="lazy">', "#3ee8ff"),
-      ("menu/","BAR","バーカウンターのみもOK","ゲームをしない方も、1時間1,000円＋ワンドリンク制でご利用いただけます。", f'<img src="{{P}}{IMG["shelf"]}" alt="バーのボトル棚" loading="lazy">', "#ff7a2e"),
+      ("menu/","BAR","バーカウンターのみもOK","ゲームをしない方も、1時間1,000円＋ワンドリンク制でご利用いただけます。", f'<img src="{{P}}{IMG["tequila"]}" alt="バーカウンターのテキーラ" loading="lazy">', "#ff7a2e"),
       ("recruit/","RECRUIT","ディーラー・スタッフ募集","未経験OK。資格を持った講師が基本から教えます。", f'<img src="{{P}}{IMG["dealer"]}" alt="" loading="lazy">', "#5dff9d"),
     ]
     pk_html = "".join(f'''<a class="pk" href="{{P}}{h}" style="--nc:{nc}"><div class="pk__img">{art}<span class="pk__no">0{i+1}</span></div><div class="pk__body"><p class="pk__cat">{cat}</p><p class="pk__ttl">{t}</p><p class="pk__txt">{d}</p><span class="pk__go">MORE <i>→</i></span></div></a>''' for i,(h,cat,t,d,art,nc) in enumerate(pickups))
@@ -273,10 +278,10 @@ def top():
   <div class="hero__copy">
     <p class="hero__night" aria-hidden="true">CASINO NIGHT</p>
     <h1 class="hero__title"><span class="nj">立川で、<br class="sp">カジノ遊び。</span></h1>
-    <p class="hero__tag"><span>はじめてでも、ルールを忘れても大丈夫！</span></p>
+    <p class="hero__tag"><span>初心者講習 <b>無料</b>！ルールを忘れても大丈夫</span></p>
     <p class="hero__sub">立川駅南口 徒歩3分 ／ AMUSEMENT CASINO BAR jokeR</p>
   </div>
-  <a class="hero__first" href="#games"><span><b>FIRST TIME?</b><small>はじめての方へ</small></span><i>›</i></a>
+  <a class="hero__first" href="#lesson"><span><b>FREE LESSON</b><small>はじめての方は講習無料</small></span><i>›</i></a>
   <span class="scroll-cue">SCROLL</span>
 </section>
 
@@ -304,12 +309,32 @@ def top():
       <div class="lead" data-reveal>
         <p>立川jokeRは、ディーラー講師の資格を持ったディーラーが在籍するアミューズメント・カジノバーです。</p>
         <p><a href="{{P}}casino-games/black-jack/" class="ul">ブラックジャック</a>をはじめ、<a href="{{P}}casino-games/baccarat/" class="ul">バカラ</a>や<a href="{{P}}casino-games/texas-holdem/" class="ul">ポーカー（テキサス・ホールデム）</a>などのカードゲーム、さらにルーレットでのご遊戯も堪能していただけます。</p>
-        <p>在籍ディーラーが基本から丁寧に解説いたしますので、初心者の方でもルールを忘れてしまった方でも大丈夫！カジノ初心者の方でも気軽に遊べます。</p>
+        <p>初心者の方は、在籍ディーラーによる<strong class="hl">講習を無料</strong>で受けられます。基本から丁寧に解説いたしますので、ルールを知らない方も、忘れてしまった方も大丈夫！カジノ初心者の方でも気軽に遊べます。</p>
         <p>立川駅南口からわずか徒歩3分と好アクセスですので、気軽に足をお運びください。</p>
       </div>
       <div class="btns" style="justify-content:flex-start" data-reveal><a class="btn nbtn" href="{{P}}system/">料金システム</a></div>
     </div>
     <figure class="intro__photo nframe" data-reveal="right"><div class="wipe" style="--wipe:#ff2bd6"><img class="ph" src="{{P}}{IMG['lounge']}" alt="jokeRの店内でディーラーがゲームを進める様子"></div><figcaption>jokeR の店内</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec lesson" id="lesson">
+  <div class="wrap">
+    <div class="lesson__box" data-reveal>
+      <figure class="lesson__photo"><img src="{{P}}{IMG['lesson']}" alt="ディーラーがテーブルでゲームを説明する手元" loading="lazy"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span></figure>
+      <div class="lesson__body">
+        <span class="neon lesson__neon">Free Lesson</span>
+        <p class="lesson__kicker">FIRST TIME? はじめての方へ</p>
+        <h2 class="lesson__h">初心者の方は、<br>講習<em>無料</em>。</h2>
+        <p class="lesson__lead">ルールを知らなくても大丈夫。在籍ディーラーが、ゲームの流れや遊び方を基本から丁寧に教えます。はじめての方も、ルールを忘れてしまった方も、お気軽にお声がけください。</p>
+        <ol class="lesson__steps">
+          <li><b>01</b><span>講習は無料<small>初心者のお客様は、無料で講習を受けられます。</small></span></li>
+          <li><b>02</b><span>ディーラーが基本から<small>ディーラー講師の資格を持ったディーラーがご案内します。</small></span></li>
+          <li><b>03</b><span>覚えたら、そのまま遊べる<small>ブラックジャック・バカラ・ポーカー・ルーレットから選べます。</small></span></li>
+        </ol>
+        <div class="btns lesson__btns"><a class="btn nbtn" href="{{P}}casino-games/">ゲームのルールを見る</a><a class="btn" href="{{P}}system/">料金システム</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -355,7 +380,7 @@ def top():
       <span class="neon">- Select -</span>
       <div class="select__head">
         <h2 class="pop select__h"><span class="pop-in"><span class="g">今日</span>は</span><br><span class="pop-in"><span class="p">どのゲーム</span>で</span><br><span class="pop-in">遊ぶ<span class="y">？</span></span></h2>
-        <div class="select__txt"><p>ブラックジャック、バカラ、ポーカー（テキサス・ホールデム）、ルーレット。在籍ディーラーが基本から丁寧に解説するので、はじめての方も安心です。</p><span class="note">※当店はゲームカジノのため、換金や景品交換は行っておりません。</span></div>
+        <div class="select__txt"><p>ブラックジャック、バカラ、ポーカー（テキサス・ホールデム）、ルーレット。初心者の方は講習無料。在籍ディーラーが基本から丁寧に解説するので、はじめての方も安心です。</p><span class="note">※当店はゲームカジノのため、換金や景品交換は行っておりません。</span></div>
       </div>
       <div class="games">{games_sel}</div>
     </div>
@@ -367,7 +392,7 @@ def top():
 {gsec("g-poker","c-green","POKER","テキサス・ホールデム","poker","ポーカーの一種。各プレイヤーに配られる2枚の手札と、全員共通の「コミュニティ・カード」を組み合わせて役をつくり勝負します。毎週の大会も開催中！","casino-games/texas-holdem/", wipe="#111")}
 <section class="gsec c-dark" id="g-rl">
   {band("ROULETTE","ルーレット")}
-  <figure class="gsec__photo wipe stripe tint-red" style="--wipe:var(--red)"><img src="{{P}}{IMG['store']}" alt="jokeR店内のルーレット台" loading="lazy"></figure>
+  <figure class="gsec__photo wipe stripe tint-red" style="--wipe:var(--red)"><img src="{{P}}{IMG['store']}" alt="jokeR店内のルーレット" loading="lazy"></figure>
   <div class="gsec__body">
     <h3 class="gsec__name" data-reveal="left">ROULETTE<small>ルーレット</small></h3>
     <div class="gsec__txt" data-reveal="right"><p>店内にはルーレット台もご用意。カードゲームの合間に、みんなでワイワイ盛り上がれます。</p><a class="btn" href="{{P}}casino-games/">ゲーム解説一覧</a></div>
@@ -395,8 +420,8 @@ def top():
       <figure class="fd__a wipe" style="--wipe:var(--gold)"><img src="{{P}}{IMG['highball']}" alt="ハイボール" loading="lazy"><figcaption>HIGHBALL</figcaption></figure>
       <figure class="fd__b wipe"><img src="{{P}}{IMG['pasta']}" alt="パスタ" loading="lazy"><figcaption>FOOD</figcaption></figure>
       <figure class="fd__c wipe"><img src="{{P}}{IMG['ham']}" alt="生ハムとサラミ" loading="lazy"></figure>
-      <figure class="fd__d wipe"><img src="{{P}}{IMG['glasses']}" alt="カクテルとワイン" loading="lazy"><figcaption>DRINK</figcaption></figure>
-      <figure class="fd__e wipe"><img src="{{P}}{IMG['whisky']}" alt="ウイスキーのボトル" loading="lazy"><figcaption>WHISKY</figcaption></figure>
+      <figure class="fd__d wipe"><img src="{{P}}{IMG['glasses']}" alt="ワイングラス" loading="lazy"><figcaption>DRINK</figcaption></figure>
+      <figure class="fd__e wipe"><img src="{{P}}{IMG['whisky']}" alt="棚に並ぶウイスキーのボトル" loading="lazy"><figcaption>WHISKY</figcaption></figure>
     </div>
     <div class="fd__info">
       <div class="fd__card" data-reveal><h3>FREE FOOD<small>日替わり</small></h3><p class="big">日替わりで当店自慢の<em>無料フード</em>をご用意。</p><p class="note">メニューはご来店いただいてからのお楽しみです。</p></div>
@@ -442,7 +467,7 @@ def top():
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 '''
     layout("", "立川のアミューズメントカジノバー jokeR（ジョーカー）｜立川駅南口 徒歩3分",
-           "立川駅南口徒歩3分のアミューズメントカジノバー jokeR（ジョーカー）。ブラックジャック・バカラ・ポーカー（テキサス・ホールデム）・ルーレットを、資格を持ったディーラーが基本から丁寧に解説。初心者の方も気軽に遊べます。",
+           "立川駅南口徒歩3分のアミューズメントカジノバー jokeR（ジョーカー）。ブラックジャック・バカラ・ポーカー（テキサス・ホールデム）・ルーレットを、資格を持ったディーラーが基本から丁寧に解説。初心者の方は無料で講習を受けられます。",
            body, top=True)
 
 def access_block():
@@ -480,6 +505,8 @@ def system():
           <table><tr><th>料金</th><th>チップ</th></tr><tr><td class="yen">¥2,000</td><td class="pt">10,000<small>Point</small><br><span class="tag">飲み放題付</span></td></tr><tr><td class="yen">¥3,000</td><td class="pt">20,000<small>Point</small><br><span class="tag">飲み放題付</span></td></tr><tr><td class="yen" style="font-size:22px">初回引き出し<br>¥2,500</td><td class="pt">20,000<small>Point以下</small><br><span class="tag">ワンドリンク付</span></td></tr></table></div>
       </div>
     </div>
+
+    <div class="box lesson__note" data-reveal style="margin:-10px 0 60px"><p class="pop" style="font-size:20px">はじめての方は、講習<em>無料</em>！</p><p style="margin-top:8px">ルールを知らなくても大丈夫。初心者の方は、在籍ディーラーの講習を無料で受けられます。</p></div>
 
     <div class="block" id="bar">
       <h2 class="h2" data-reveal>ご飲食のみご利用の場合 <small>BAR COUNTER</small></h2>
@@ -532,7 +559,7 @@ def menu():
       cat("SHOT","ショット", rows([("テキーラ","1,000円"),("イエーガーマイスター","1,000円")])),
       cat("SOFT DRINK","ソフトドリンク", allp("600円", ["ウーロン茶","緑茶","ジャスミン茶","コーラ","ジンジャーエール","オレンジジュース","グレープフルーツジュース","リンゴジュース","アセロラジュース","コーヒー","紅茶","ミルクティー"])),
     ])
-    body = phead("FOOD DRINK", "フード・ドリンク", "shelf", ["MENU"], "tint-gold") + f'''
+    body = phead("FOOD DRINK", "フード・ドリンク", "lamp", ["MENU"], "tint-gold") + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <div class="block">
@@ -575,12 +602,13 @@ def games():
   <div class="wrap">
     <h2 class="h2" data-reveal>ゲーム解説 <small>HOW TO PLAY</small></h2>
     <div class="overview">{cards_html}</div>
-    <div class="box" style="margin-top:30px" data-reveal><p class="pop" style="font-size:20px">ルーレットもあります！</p><p style="margin-top:8px">店内ではルーレットでのご遊戯もお楽しみいただけます。遊び方はディーラーにお気軽にお尋ねください。</p></div>
+    <div class="box lesson__note" style="margin-top:30px" data-reveal><p class="pop" style="font-size:20px">はじめての方は、講習<em>無料</em>！</p><p style="margin-top:8px">ここで読んでおかなくても大丈夫。初心者の方は、店内で在籍ディーラーの講習を無料で受けられます。ルールを忘れてしまった方も、お気軽にお声がけください。</p></div>
+    <div class="box" style="margin-top:20px" data-reveal><p class="pop" style="font-size:20px">ルーレットもあります！</p><p style="margin-top:8px">店内ではルーレットでのご遊戯もお楽しみいただけます。遊び方はディーラーにお気軽にお尋ねください。</p></div>
     <p class="notice" style="margin-top:24px">当店はゲームカジノのため、換金や景品交換は行っておりません。</p>
     {subnav("casino-games/")}
   </div>
 </section>'''
-    layout("casino-games/", "ゲーム解説（ブラックジャック・バカラ・ポーカー）", "立川 jokeR で遊べるカジノゲームの解説。ブラックジャック、バカラ、ポーカー（テキサス・ホールデム）のルールをわかりやすくご紹介します。", body)
+    layout("casino-games/", "ゲーム解説（ブラックジャック・バカラ・ポーカー）", "立川 jokeR で遊べるカジノゲームの解説。ブラックジャック、バカラ、ポーカー（テキサス・ホールデム）のルールをわかりやすくご紹介します。初心者の方は店内でディーラーの講習を無料で受けられます。", body)
 
 def blackjack():
     body = phead("BLACK JACK", "ブラックジャック", "blackjack", ['<a href="{P}casino-games/">CASINO GAMES</a>', "BLACK JACK"]) + f'''
@@ -715,7 +743,7 @@ def dealer():
 
 # ===================================================== ACCESS
 def access():
-    body = phead("ACCESS", "アクセス", "table", ["ACCESS"]) + f'''
+    body = phead("ACCESS", "アクセス", "barrl", ["ACCESS"]) + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <h2 class="h2" data-reveal>店舗情報 <small>SHOP INFO</small></h2>
