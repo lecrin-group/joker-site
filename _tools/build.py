@@ -6,7 +6,7 @@ HTML を直接直すと、次に実行したとき上書きされるので注意
 import os, sys
 OUT = sys.argv[1]
 SITE = "https://joker.lecrin.biz"
-VER = "20261202d"
+VER = "20261202e"
 CUR = ' aria-current="page"'
 
 # ---- image slots (写真AC が届いたらここを .jpg に差し替える) ----
@@ -220,17 +220,20 @@ def footer(P, u):
   </div>
 </footer>'''
 
-def phead(en, jp, img, crumbs, tint="tint-red", video=False):
+def phead(en, jp, img, crumbs, tint="tint-red", video=False, big=None):
     vname = video if isinstance(video, str) else "hero"
     cr = '<a href="{P}">HOME</a>' + "".join(f'<span>/</span>{c}' for c in crumbs)
     words = en.split(" ")
     vid = f'<video class="phead__video" muted loop playsinline autoplay preload="auto" poster="{{P}}{IMG[img]}" data-wide="{{P}}img/video/{vname}-wide.mp4" data-tall="{{P}}img/video/{vname}-tall.mp4" aria-hidden="true"></video>'
     bg = vid if video else f'<img src="{{P}}{IMG[img]}" alt="">'
     en_html = " ".join(f'<span class="o">{w}</span>' if i % 2 else w for i, w in enumerate(words))
-    return f'''<header class="phead">
+    # big=("特大の1行目", "2行目") のときは、日本語を主役にした特大見出しにする
+    big1 = "".join(f'<i>{w}</i>' for w in big[0].split("|")) if big else ""
+    title_html = (f'<p class="phead__kick">{en}</p><h1 class="phead__big"><span>{big1}</span><span class="phead__big2">{big[1]}</span></h1>') if big else f'<h1><span class="phead__en">{en_html}</span><br><span class="phead__jp">{jp}</span></h1>'
+    return f'''<header class="phead{" phead--big" if big else ""}">
   <div class="phead__bg stripe {tint}">{bg}</div>
   <div class="phead__shade"></div>
-  <div class="phead__in wrap"><h1><span class="phead__en">{en_html}</span><br><span class="phead__jp">{jp}</span></h1></div>
+  <div class="phead__in wrap">{title_html}</div>
 </header>
 <div class="wrap crumb">{cr}</div>'''
 
@@ -344,12 +347,12 @@ def top():
 <section class="sec lesson" id="lesson">
   <div class="wrap">
     <div class="lesson__box" data-reveal>
-      <figure class="lesson__photo"><img src="{{P}}{IMG['smile']}" alt="笑顔のjokeRのディーラー" loading="lazy" style="object-position:50% 4%"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span><span class="lesson__bubble">私が丁寧に<br>お教えします！</span></figure>
+      <figure class="lesson__photo"><img src="{{P}}{IMG['smile']}" alt="笑顔のjokeRのディーラー" loading="lazy" style="object-position:50% 4%"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span><span class="lesson__bubble">私が丁寧に<br>お教えします！</span><span class="ovtxt">大学生や<br>女性のお連れ様も<br><em>多いです！</em></span></figure>
       <div class="lesson__body">
         <span class="neon lesson__neon">Free Lesson</span>
         <p class="lesson__kicker">FIRST TIME? はじめての方へ</p>
         <h2 class="lesson__h">初心者大歓迎！<br>講習は<em>無料</em>。</h2>
-        <p class="lesson__lead">ルールを知らなくても大丈夫。<strong class="hl">私が丁寧にお教えします！</strong>最近では、大学生や女性のお連れ様のご来店も多いです。ぜひお越しください。<span class="lesson__sign">— jokeR ディーラー</span></p>
+        <p class="lesson__lead">ルールを知らなくても大丈夫。私が丁寧にお教えします！最近では、大学生や女性のお連れ様のご来店も多いです。ぜひお越しください。<span class="lesson__sign">— jokeR ディーラー</span></p>
         <ol class="lesson__steps">
           <li><b>01</b><span>講習は無料<small>初心者のお客様は、無料で講習を受けられます。</small></span></li>
           <li><b>02</b><span>ディーラーが基本から<small>ディーラー講師の資格を持ったディーラーがご案内します。</small></span></li>
@@ -512,17 +515,17 @@ def access_block():
 
 # ===================================================== BEGINNER（はじめての方へ）
 def beginner():
-    body = phead("FIRST TIME", "初心者大歓迎！　初心者講習 無料", "smile", ["FIRST TIME"], "tint-red", video="lesson") + f'''
+    body = phead("FIRST TIME", "初心者大歓迎！　初心者講習 無料", "smile", ["FIRST TIME"], "tint-red", video="lesson", big=("初心者|大歓迎！", '初心者講習 <em>無料</em>')) + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <div class="msg" data-reveal>
-      <figure class="msg__photo"><img src="{{P}}{IMG['smile']}" alt="笑顔のjokeRのディーラー" style="object-position:50% 18%"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span></figure>
+      <figure class="msg__photo"><img src="{{P}}{IMG['smile']}" alt="笑顔のjokeRのディーラー" style="object-position:50% 18%"><span class="lesson__badge"><b>FREE</b><small>講習料 0円</small></span><span class="ovtxt">大学生や<br>女性のお連れ様も<br><em>多いです！</em></span></figure>
       <div class="msg__body">
         <span class="neon lesson__neon">Welcome!</span>
         <p class="lesson__kicker">MESSAGE FROM DEALER</p>
         <h2 class="lesson__h">私が丁寧に<br>お<em>教え</em>します！</h2>
         <p class="lesson__lead">カジノのルールを知らなくても、忘れてしまっても大丈夫。初心者のお客様は、無料で講習を受けられます。</p>
-        <p class="lesson__lead" style="margin-top:12px">最近では、<strong class="hl">大学生や女性のお連れ様</strong>のご来店も多いです。ぜひお越しください。<span class="lesson__sign">— jokeR ディーラー</span></p>
+        <p class="lesson__lead">最近では、大学生や女性のお連れ様のご来店も多いです。ぜひお越しください。<span class="lesson__sign">— jokeR ディーラー</span></p>
       </div>
     </div>
 
@@ -836,7 +839,7 @@ def access():
 
 # ===================================================== RECRUIT
 def recruit():
-    body = phead("RECRUIT", "キャスト・スタッフ募集", "welcome", ["RECRUIT"], "tint-red", video=True) + f'''
+    body = phead("RECRUIT", "キャスト・スタッフ募集", "welcome", ["RECRUIT"], "tint-red", video=True, big=("ディーラー|募集！", '未経験 <em>OK</em>')) + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <div class="block">
@@ -844,13 +847,13 @@ def recruit():
       <p data-reveal style="text-align:center;margin-top:16px">アミューズメントカジノ jokeR では、スタッフを募集しております。</p>
     </div>
     <div class="msg msg--rev block" data-reveal>
-      <figure class="msg__photo"><img src="{{P}}{IMG['welcome']}" alt="jokeRで働く女性ディーラー" style="object-position:50% 20%"></figure>
+      <figure class="msg__photo"><img src="{{P}}{IMG['welcome']}" alt="jokeRで働く女性ディーラー" style="object-position:50% 20%"><span class="ovtxt">ピアス・ネイル・<br>髪色<em>自由！</em><br>週1回から<em>OK</em></span></figure>
       <div class="msg__body">
         <span class="neon lesson__neon">Join us!</span>
         <p class="lesson__kicker">DEALER WANTED</p>
         <h2 class="lesson__h">未経験から、<br><em>ディーラー</em>デビュー。</h2>
         <p class="lesson__lead">カードを触ったことがなくても大丈夫。資格を持った当店講師が、基本から丁寧に教えます。</p>
-        <p class="lesson__lead" style="margin-top:12px">最近では、<strong class="hl">大学生や女性のお客様</strong>のご来店も多く、明るい雰囲気のお店です。ピアス・ネイル・髪色も自由。週1回からOKです。</p>
+        <p class="lesson__lead">ピアス・ネイル・髪色も自由。週1回からOKです。最近は大学生や女性のお客様のご来店も多く、明るい雰囲気のお店です。</p>
       </div>
     </div>
     <div class="block">
