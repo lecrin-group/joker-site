@@ -6,12 +6,11 @@ HTML を直接直すと、次に実行したとき上書きされるので注意
 import os, sys
 OUT = sys.argv[1]
 SITE = "https://joker.lecrin.biz"
-VER = "20261202e"
+VER = "20261211a"
 CUR = ' aria-current="page"'
 
 # ---- image slots (写真AC が届いたらここを .jpg に差し替える) ----
 IMG = {
-  "roulette": "img/photo/roulette-wheel.jpg",
   "dealer":   "img/photo/store-shuffle.jpg",
   "blackjack":"img/photo/bet-chips.jpg",
   "baccarat": "img/photo/store-dealing.jpg",
@@ -27,7 +26,6 @@ IMG = {
   "table":    "img/photo/store-table.jpg",
   "shelf":    "img/photo/bar-bottles.jpg",
   "cocktail2":"img/photo/chips-dice.jpg",
-  "store":    "img/photo/roulette-wheel.jpg",
   "bar":      "img/photo/bar-counter.jpg",
   "cake":     "img/photo/party-cake.jpg",
   "wine":     "img/photo/party-wine.jpg",
@@ -47,17 +45,18 @@ IMG = {
   "avatar":   "img/photo/dealer-avatar.jpg",
   "tequila":  "img/photo/tequila.jpg",
   "lamp":     "img/photo/pendant-lamp.jpg",
-  "barrl":    "img/photo/store-bar-roulette.jpg",
+  "barsolo":  "img/photo/store-bar.jpg",
+  "dglass":   "img/photo/drink-glasses.jpg",
 }
 
 NAV = [  # (path, EN, JP, in side nav)
   ("", "HOME", "ホーム", True),
   ("beginner/", "FIRST TIME", "はじめての方へ", True),
   ("system/", "SYSTEM", "料金システム", True),
-  ("menu/", "MENU", "フード・ドリンク", True),
+  ("menu/", "MENU", "ドリンク", True),
   ("casino-games/", "CASINO GAMES", "ゲーム解説", True),
   ("access/", "ACCESS", "アクセス", True),
-  ("recruit/", "RECRUIT", "スタッフ募集", True),
+  ("recruit/", "RECRUIT", "ディーラー募集", True),
   ("contact/", "CONTACT", "お問い合わせ", True),
 ]
 TEL = "042-512-9385"
@@ -190,7 +189,7 @@ def layout(path, title, desc, body, top=False, og="img/photo/store-table.jpg"):
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
 
-MID_MARQ = "".join('<svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PLAY · DRINK · PARTY —</text></svg>' for _ in range(4))
+MID_MARQ = "".join('<svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PLAY · DRINK · ENJOY —</text></svg>' for _ in range(4))
 
 def footer(P, u):
     nav = "".join(f'<a href="{u(p)}">{en}</a>' for p,en,jp,s in NAV)
@@ -248,17 +247,17 @@ GAME_SVG = {
 def top():
     pickups = [
       ("beginner/","FREE LESSON","初心者講習 無料","「私が丁寧にお教えします！」ルールを知らなくても大丈夫。", f'<img src="{{P}}{IMG["welcome"]}" alt="笑顔で迎えるjokeRのディーラー" loading="lazy" style="object-position:50% 25%">', "#ff4f4f"),
-      ("system/#student","STUDENT","期間限定　学割（22歳以下）","平日19時まで。2,000円で10,000 Point＋ワンドリンク付き。", '<div class="pk__art" style="--nc:#ffd23f"><b>学割</b><span>WEEKDAY ～19:00 / UNDER 22</span></div>', "#ffd23f"),
-      ("system/#ladies","LADIES","女性限定　飲み放題付きプラン","2,000円で10,000 Point＋飲み放題。女性ひとりでも気軽に。", '<div class="pk__art" style="--nc:#ff4fd8"><b>女性限定</b><span>CHIPS + FREE DRINK</span></div>', "#ff4fd8"),
-      ("#party","PARTY","お誕生日・二次会・貸切","お祝い事のお手伝い、各種貸切パーティーも承ります。", f'<img src="{{P}}{IMG["cake"]}" alt="お誕生日のデザートプレート" loading="lazy">', "#3ee8ff"),
+      ("system/#discount","STUDENT","学生割引","カジュアルマッチが100BB 2,000円から。学生さんにうれしい割引です。", '<div class="pk__art" style="--nc:#ffd23f"><b>学割</b><span>CASUAL MATCH 100BB ¥2,000</span></div>', "#ffd23f"),
+      ("system/#discount","LADIES","女性割引","カジュアルマッチが100BB 2,000円から。女性ひとりでも気軽にどうぞ。", '<div class="pk__art" style="--nc:#ff4fd8"><b>女性割引</b><span>CASUAL MATCH 100BB ¥2,000</span></div>', "#ff4fd8"),
+      ("#kashitaku","RESERVE","貸し卓はお電話でご予約","お仲間だけでテーブルを使いたい方に。ご予約はお電話で承ります。", f'<img src="{{P}}{IMG["table"]}" alt="テーブルを囲んで遊ぶお客様" loading="lazy">', "#3ee8ff"),
       ("menu/","BAR","バーカウンターのみもOK","ゲームをしない方も、1時間1,000円＋ワンドリンク制でご利用いただけます。", f'<img src="{{P}}{IMG["tequila"]}" alt="バーカウンターのテキーラ" loading="lazy">', "#ff7a2e"),
-      ("recruit/","RECRUIT","ディーラー・スタッフ募集","未経験OK。資格を持った講師が基本から教えます。", f'<img src="{{P}}{IMG["dealer"]}" alt="" loading="lazy">', "#5dff9d"),
+      ("recruit/","RECRUIT","ディーラー募集","未経験OK。先輩ディーラーが基本から丁寧に教えます。", f'<img src="{{P}}{IMG["dealer"]}" alt="" loading="lazy">', "#5dff9d"),
     ]
     pk_html = "".join(f'''<a class="pk" href="{{P}}{h}" style="--nc:{nc}"><div class="pk__img">{art}<span class="pk__no">0{i+1}</span></div><div class="pk__body"><p class="pk__cat">{cat}</p><p class="pk__ttl">{t}</p><p class="pk__txt">{d}</p><span class="pk__go">MORE <i>→</i></span></div></a>''' for i,(h,cat,t,d,art,nc) in enumerate(pickups))
     bokeh = "".join(f'<i style="--x:{(i*37)%100}%;--y:{(i*53)%100}%;--s:{8+(i*7)%26}px;--d:{6+(i*3)%9}s;--dl:-{(i*1.3)%8:.1f}s;--c:{["#ff2bd6","#3ee8ff","#ffd23f","#5dff9d","#ff4f4f"][i%5]}"></i>' for i in range(12))
 
     games_sel = "".join(f'''<a class="game" href="{h}" data-reveal data-delay="{i*0.1:.1f}"><span class="game__en">{en}</span><span class="game__ring">{GAME_SVG[k]}</span><span class="game__jp">・{jp}・</span></a>''' for i,(k,en,jp,h) in enumerate([
-        ("bj","BLACKJACK","ブラックジャック","#g-bj"),("bac","BACCARAT","バカラ","#g-bac"),("poker","POKER","ポーカー","#g-poker"),("rl","ROULETTE","ルーレット","#g-rl")]))
+        ("bj","BLACKJACK","ブラックジャック","#g-bj"),("bac","BACCARAT","バカラ","#g-bac"),("poker","POKER","ポーカー","#g-poker")]))
 
     def gsec(id_, cls, en, jp, img, txt, link, tall=False, wipe="#fff"):
         btn = f'<a class="btn{" w" if cls=="c-gold" else ""}" href="{{P}}{link}">ルールを見る</a>' if link else '<a class="btn" href="{P}system/">料金システムへ</a>'
@@ -275,16 +274,15 @@ def top():
 <section class="hero" aria-label="メインビジュアル">
   <div class="hero__media">
     <div class="hero__slide is-on"><video class="hero__video" muted loop playsinline autoplay preload="auto" poster="{{P}}{IMG['table']}" data-wide="{{P}}img/video/hero-wide.mp4" data-tall="{{P}}img/video/hero-tall.mp4" aria-hidden="true"></video></div>
-    <div class="hero__slide hero__slide--promo"><video muted loop playsinline preload="none" poster="{{P}}{IMG['smile']}" data-wide="{{P}}img/video/lesson-wide.mp4" data-tall="{{P}}img/video/lesson-tall.mp4" aria-hidden="true"></video></div>
+    <div class="hero__slide hero__slide--promo"><img src="{{P}}{IMG['lesson']}" alt="テーブルでゲームの遊び方を説明するディーラーの手元" decoding="async" loading="lazy" style="object-position:50% 50%"></div>
     <div class="hero__slide"><picture><source media="(max-width:767px) and (orientation:portrait)" srcset="{{P}}img/photo/hero-2-tall.jpg"><img src="{{P}}img/photo/hero-2-wide.jpg" alt="テーブルに置かれたエースのカードとチップ" decoding="async" style="object-position:30% 60%"></picture></div>
     <div class="hero__slide"><picture><source media="(max-width:767px) and (orientation:portrait)" srcset="{{P}}img/photo/hero-3-tall.jpg"><img src="{{P}}img/photo/hero-3-wide.jpg" alt="ネオンに照らされたバーのボトル棚" decoding="async"></picture></div>
   </div>
   <div class="hero__shade"></div>
   <a class="hero__promo" href="{{P}}beginner/" aria-label="初心者大歓迎 初心者講習無料 はじめての方へ" tabindex="-1">
-    <span class="hp__card"><video muted loop playsinline preload="none" data-src="{{P}}img/video/lesson-tall.mp4" poster="{{P}}{IMG['smile']}" aria-hidden="true"></video><span class="hp__bubble">私が丁寧に<br>お教えします！</span></span>
     <span class="hp__txt">
       <span class="hp__neon">Welcome Beginners!</span>
-      <b class="hp__big">初心者<br>大歓迎！</b>
+      <b class="hp__big"><span class="nw">初心者</span><br><span class="nw">大歓迎！</span></b>
       <span class="hp__free">初心者講習 <em>無料</em></span>
       <span class="hp__sub">ルールを知らなくても大丈夫。ディーラーが基本から丁寧に教えます。</span>
       <span class="hp__btn">はじめての方へ <i>→</i></span>
@@ -304,8 +302,8 @@ def top():
     <p class="hero__sub">立川駅南口 徒歩3分 ／ AMUSEMENT CASINO BAR jokeR</p>
   </div>
   <a class="hero__lesson" href="{{P}}beginner/" aria-label="初心者講習無料 はじめての方へ">
-    <span class="hl__face"><img src="{{P}}{IMG['avatar']}" alt="" decoding="async"></span>
-    <span class="hl__bubble">私が丁寧に<br>お教えします！</span>
+    <span class="hl__face hl__face--chip" aria-hidden="true"></span>
+    <span class="hl__bubble">ルールを知らなくても<br>大丈夫！</span>
     <span class="hl__txt"><small>FREE LESSON</small><b>初心者講習<em>無料</em></b><i>初心者大歓迎！はじめての方へ<span>›</span></i></span>
   </a>
   <span class="scroll-cue">SCROLL</span>
@@ -318,7 +316,7 @@ def top():
 <section class="brand">
   <div class="brand__ghost" aria-hidden="true">AMUSEMENT<br>CASINO BAR<br>TACHIKAWA</div>
   <div class="brand__sign" data-reveal="zoom">{nlogo()}</div>
-  <p class="brand__lead" data-reveal><span class="s1">♠</span> ブラックジャック <span class="s2">♥</span> バカラ <span class="s3">♦</span> ポーカー <span class="s4">♣</span> ルーレット</p>
+  <p class="brand__lead" data-reveal><span class="s1">♠</span> ブラックジャック <span class="s2">♥</span> バカラ <span class="s3">♦</span> ポーカー</p>
 </section>
 
 <section class="sec intro">
@@ -333,8 +331,8 @@ def top():
       <p class="kicker" data-reveal>WELCOME TO jokeR</p>
       <h2 class="ttl intro__h"><span class="pop-in">立川でのカジノ遊びは</span><br><span class="pop-in"><span class="nr">jokeR</span>で！</span></h2>
       <div class="lead" data-reveal>
-        <p>立川jokeRは、ディーラー講師の資格を持ったディーラーが在籍するアミューズメント・カジノバーです。</p>
-        <p><a href="{{P}}casino-games/black-jack/" class="ul">ブラックジャック</a>をはじめ、<a href="{{P}}casino-games/baccarat/" class="ul">バカラ</a>や<a href="{{P}}casino-games/texas-holdem/" class="ul">ポーカー（テキサス・ホールデム）</a>などのカードゲーム、さらにルーレットでのご遊戯も堪能していただけます。</p>
+        <p>立川jokeRは、本格的なカジノゲームをディーラーと一緒に気軽に楽しめる、アミューズメント・カジノバーです。</p>
+        <p><a href="{{P}}casino-games/black-jack/" class="ul">ブラックジャック</a>をはじめ、<a href="{{P}}casino-games/baccarat/" class="ul">バカラ</a>や<a href="{{P}}casino-games/texas-holdem/" class="ul">ポーカー（テキサス・ホールデム）</a>など、本格的なカードゲームを堪能していただけます。</p>
         <p>初心者の方は、在籍ディーラーによる<strong class="hl">講習を無料</strong>で受けられます。基本から丁寧に解説いたしますので、ルールを知らない方も、忘れてしまった方も大丈夫！カジノ初心者の方でも気軽に遊べます。</p>
         <p>立川駅南口からわずか徒歩3分と好アクセスですので、気軽に足をお運びください。</p>
       </div>
@@ -351,12 +349,12 @@ def top():
       <div class="lesson__body">
         <span class="neon lesson__neon">Free Lesson</span>
         <p class="lesson__kicker">FIRST TIME? はじめての方へ</p>
-        <h2 class="lesson__h">初心者大歓迎！<br>講習は<em>無料</em>。</h2>
+        <h2 class="lesson__h"><span class="nw">初心者</span><span class="nw">大歓迎！</span><br><span class="nw">講習は<em>無料</em>。</span></h2>
         <p class="lesson__lead">ルールを知らなくても大丈夫。私が丁寧にお教えします！最近では、大学生や女性のお連れ様のご来店も多いです。ぜひお越しください。<span class="lesson__sign">— jokeR ディーラー</span></p>
         <ol class="lesson__steps">
           <li><b>01</b><span>講習は無料<small>初心者のお客様は、無料で講習を受けられます。</small></span></li>
-          <li><b>02</b><span>ディーラーが基本から<small>ディーラー講師の資格を持ったディーラーがご案内します。</small></span></li>
-          <li><b>03</b><span>覚えたら、そのまま遊べる<small>ブラックジャック・バカラ・ポーカー・ルーレットから選べます。</small></span></li>
+          <li><b>02</b><span>ディーラーが基本から<small>ゲームの流れや遊び方を、ディーラーがその場でご案内します。</small></span></li>
+          <li><b>03</b><span>覚えたら、そのまま遊べる<small>ブラックジャック・バカラ・ポーカーから選べます。</small></span></li>
         </ol>
         <div class="btns lesson__btns"><a class="btn nbtn" href="{{P}}beginner/">はじめての方へ</a><a class="btn" href="{{P}}system/">料金システム</a></div>
       </div>
@@ -389,7 +387,7 @@ def top():
       </div>
       <div class="news__box nbox news__line" style="--nc:#06e36a" data-reveal="right">
         <h3>{IC_LINE} OFFICIAL LINE</h3>
-        <p class="big">ご予約・貸切のご相談は<br><span class="ng">公式LINE</span>からもOK！</p>
+        <p class="big">ご来店のご質問は<br><span class="ng">公式LINE</span>からもOK！</p>
         <p class="note">友だち追加で、イベントや大会のお知らせが届きます。</p>
         <a class="lineb" href="{LINE_URL}" target="_blank" rel="noopener">{IC_LINE} 友だち追加する</a>
         <a class="xb" href="tel:{TEL}">{IC_TEL} {TEL}</a>
@@ -406,7 +404,7 @@ def top():
       <span class="neon">- Select -</span>
       <div class="select__head">
         <h2 class="pop select__h"><span class="pop-in"><span class="g">今日</span>は</span><br><span class="pop-in"><span class="p">どのゲーム</span>で</span><br><span class="pop-in">遊ぶ<span class="y">？</span></span></h2>
-        <div class="select__txt"><p>ブラックジャック、バカラ、ポーカー（テキサス・ホールデム）、ルーレット。初心者の方は講習無料。在籍ディーラーが基本から丁寧に解説するので、はじめての方も安心です。</p><span class="note">※当店はゲームカジノのため、換金や景品交換は行っておりません。</span></div>
+        <div class="select__txt"><p>ブラックジャック、バカラ、ポーカー（テキサス・ホールデム）。初心者の方は講習無料。在籍ディーラーが基本から丁寧に解説するので、はじめての方も安心です。</p><span class="note">※当店はゲームカジノのため、換金や景品交換は行っておりません。</span></div>
       </div>
       <div class="games">{games_sel}</div>
     </div>
@@ -416,60 +414,52 @@ def top():
 {gsec("g-bj","c-red","BLACKJACK","ブラックジャック","hands","ディーラーとプレイヤー（自分）が対戦するゲーム。ルールは簡単、2枚以上のカードの合計が「21」に近いほうが勝ち。ただし「22」以上になったら即負け！","casino-games/black-jack/", wipe="#111")}
 {gsec("g-bac","c-gold","BACCARAT","バカラ","baccarat","「バンカー」と「プレイヤー」の仮想の二人の勝負で、どちらが勝つかを予想して賭けるゲーム。2〜3枚のカードの合計点数の下一桁が、9に近い方が勝ちです。","casino-games/baccarat/", tall=True, wipe="#111")}
 {gsec("g-poker","c-green","POKER","テキサス・ホールデム","poker","ポーカーの一種。各プレイヤーに配られる2枚の手札と、全員共通の「コミュニティ・カード」を組み合わせて役をつくり勝負します。毎週の大会も開催中！","casino-games/texas-holdem/", wipe="#111")}
-<section class="gsec c-dark" id="g-rl">
-  {band("ROULETTE","ルーレット")}
-  <figure class="gsec__photo wipe stripe tint-red" style="--wipe:var(--red)"><img src="{{P}}{IMG['store']}" alt="jokeR店内のルーレット" loading="lazy"></figure>
-  <div class="gsec__body">
-    <h3 class="gsec__name" data-reveal="left">ROULETTE<small>ルーレット</small></h3>
-    <div class="gsec__txt" data-reveal="right"><p>店内にはルーレット台もご用意。カードゲームの合間に、みんなでワイワイ盛り上がれます。</p><a class="btn" href="{{P}}casino-games/">ゲーム解説一覧</a></div>
-  </div>
-</section>
 <div class="foot__marq mid-marq" aria-hidden="true"><div class="band__row rev">{MID_MARQ}</div></div>
 
 <section class="sec" id="system">
   <div class="wrap">
     <div class="sec-title" data-reveal><b>SYSTEM</b><small>料金システム</small></div>
     <div class="price-grid">
-      <div class="ptable" data-reveal><div class="ptable__head"><h3>新規購入料金</h3></div>
-        <table><tr><th>¥3,000</th><td class="pt">10,000<small>Point</small></td></tr><tr><th>¥5,500</th><td class="pt">20,000<small>Point</small></td></tr><tr><th>¥10,000</th><td class="pt">40,000<small>Point</small></td></tr></table></div>
-      <div class="ptable dark" data-reveal data-delay=".1"><div class="ptable__head"><h3>引き出し料金</h3></div>
-        <table><tr><th>初回引き出し<br>¥2,500</th><td class="pt">20,000<small>Point以下</small></td></tr><tr><th>2回目以降引き出し<br>¥1,500</th><td class="pt">20,000<small>Point以下</small></td></tr></table></div>
+      <div class="ptable" data-reveal><div class="ptable__head"><h3>ランクマッチ</h3><small>チップ購入</small></div>
+        <table><tr><th>¥3,000</th><td class="pt">100<small>BB</small></td></tr><tr><th>¥5,000</th><td class="pt">200<small>BB</small></td></tr><tr><th>¥8,500</th><td class="pt">400<small>BB</small></td></tr></table></div>
+      <div class="ptable dark" data-reveal data-delay=".1"><div class="ptable__head"><h3>カジュアルマッチ</h3><small>CASUAL MATCH</small></div>
+        <table><tr><th>¥2,500</th><td class="pt">100<small>BB</small></td></tr><tr><th>¥4,500</th><td class="pt">200<small>BB</small></td></tr><tr><th>¥7,500</th><td class="pt">400<small>BB</small></td></tr></table></div>
     </div>
-    <div class="btns" data-reveal><a class="btn" href="{{P}}system/">学割・女性限定プランも見る</a></div>
+    <div class="btns" data-reveal><a class="btn" href="{{P}}system/">引き出し料金・学生/女性割引も見る</a></div>
   </div>
 </section>
 
-<section class="sec" id="food" style="padding-top:20px">
+<section class="sec" id="drink" style="padding-top:20px">
   <div class="wrap">
-    <div class="sec-title" data-reveal><b>FOOD &amp; DRINK</b><small>フード・ドリンク</small></div>
+    <div class="sec-title" data-reveal><b>DRINK</b><small>ドリンク</small></div>
     <div class="fd__grid">
       <figure class="fd__a wipe" style="--wipe:var(--gold)"><img src="{{P}}{IMG['highball']}" alt="ハイボール" loading="lazy"><figcaption>HIGHBALL</figcaption></figure>
-      <figure class="fd__b wipe"><img src="{{P}}{IMG['pasta']}" alt="パスタ" loading="lazy"><figcaption>FOOD</figcaption></figure>
-      <figure class="fd__c wipe"><img src="{{P}}{IMG['ham']}" alt="生ハムとサラミ" loading="lazy"></figure>
-      <figure class="fd__d wipe"><img src="{{P}}{IMG['glasses']}" alt="ワイングラス" loading="lazy"><figcaption>DRINK</figcaption></figure>
+      <figure class="fd__b wipe"><img src="{{P}}{IMG['tequila']}" alt="テキーラのショット" loading="lazy"><figcaption>SHOT</figcaption></figure>
+      <figure class="fd__c wipe"><img src="{{P}}{IMG['dglass']}" alt="グラスのドリンク" loading="lazy"></figure>
+      <figure class="fd__d wipe"><img src="{{P}}{IMG['bar']}" alt="バーカウンター" loading="lazy"><figcaption>BAR</figcaption></figure>
       <figure class="fd__e wipe"><img src="{{P}}{IMG['whisky']}" alt="棚に並ぶウイスキーのボトル" loading="lazy"><figcaption>WHISKY</figcaption></figure>
     </div>
     <div class="fd__info">
-      <div class="fd__card" data-reveal><h3>FREE FOOD<small>日替わり</small></h3><p class="big">日替わりで当店自慢の<em>無料フード</em>をご用意。</p><p class="note">メニューはご来店いただいてからのお楽しみです。</p></div>
-      <div class="fd__card" data-reveal data-delay=".1"><h3>ALL YOU CAN DRINK<small>飲み放題2h</small></h3><p class="big">アルコール <em>2,500円</em>／ソフトドリンク <em>2,000円</em></p><p class="note">カジノゲームをされない方も、バーカウンターのみのご利用が可能です（1時間1,000円＋ワンドリンク制）。</p></div>
+      <div class="fd__card" data-reveal><h3>DRINK<small>1杯から</small></h3><p class="big">アルコール <em>800円</em>／ソフトドリンク <em>600円</em></p><p class="note">ハイボール・ウイスキー・焼酎・ビール・サワー・カクテルまで、豊富にご用意しています。</p></div>
+      <div class="fd__card" data-reveal data-delay=".1"><h3>ALL YOU CAN DRINK<small>飲み放題2h</small></h3><p class="big">アルコール込み <em>2,500円</em>／ソフトドリンク <em>2,000円</em></p><p class="note">カジノゲームをされない方も、バーカウンターのみのご利用が可能です（1時間1,000円＋ワンドリンク制）。※現在、フードのご用意はございません。</p></div>
     </div>
-    <div class="btns" data-reveal><a class="btn" href="{{P}}menu/">メニューを見る</a></div>
+    <div class="btns" data-reveal><a class="btn" href="{{P}}menu/">ドリンクメニューを見る</a></div>
   </div>
 </section>
 
-<section class="sec" id="party" style="padding-top:30px">
+<section class="sec" id="kashitaku" style="padding-top:30px">
   <div class="wrap party">
     <div class="party__imgs" data-reveal="left">
-      <figure><img src="{{P}}{IMG['cake']}" alt="お誕生日のデザートプレート" loading="lazy"></figure>
-      <figure><img src="{{P}}{IMG['wine']}" alt="ワイン" loading="lazy"></figure>
-      <figure><img src="{{P}}{IMG['bottles']}" alt="ボトルとグラス" loading="lazy"></figure>
+      <figure><img src="{{P}}{IMG['table']}" alt="テーブルを囲んで遊ぶお客様" loading="lazy"></figure>
+      <figure><img src="{{P}}{IMG['blackjack']}" alt="テーブルにチップを置く手" loading="lazy"></figure>
+      <figure><img src="{{P}}{IMG['poker']}" alt="ロイヤルストレートフラッシュのカード" loading="lazy"></figure>
     </div>
     <div data-reveal="right">
-      <span class="neon g" style="text-align:left;transform:rotate(-4deg)">Special Service</span>
-      <h2 class="pop party__h">お祝い事も、<br>二次会の貸切も。</h2>
-      <p>お誕生日などのお祝い事、当店がお手伝いいたします！二次会などの各種貸切パーティーも受け付けております。</p>
-      <p class="note" style="margin-top:10px">費用などのご相談・ご予約は、必ず前日までにお問い合わせください。</p>
-      <div class="btns" style="justify-content:flex-start"><a class="btn" href="{{P}}contact/">貸切・予約の相談</a></div>
+      <span class="neon g" style="text-align:left;transform:rotate(-4deg)">Table Reservation</span>
+      <h2 class="pop party__h">仲間だけで遊べる、<br>貸し卓あります。</h2>
+      <p>お友だち同士や職場の仲間うちで、テーブルを1卓まるごとご利用いただけます（貸し卓）。ご予約はお電話で承ります。</p>
+      <p class="note" style="margin-top:10px">※お店全体の貸切は行っておりません。空き状況・料金はお電話でお問い合わせください。</p>
+      <div class="btns" style="justify-content:flex-start"><a class="btn" href="tel:{TEL}">電話で予約する {TEL}</a></div>
     </div>
   </div>
 </section>
@@ -479,7 +469,7 @@ def top():
   <div class="wrap rband__in">
     <span class="neon" style="text-align:left">Join us!</span>
     <h2 class="pop rband__h" data-reveal><span>ディーラー、</span><br><span>はじめませんか？</span></h2>
-    <p class="rband__txt" data-reveal>未経験OK！資格を持った当店講師が丁寧に教えます。<br>ディーラー・ホールスタッフ・キッチン募集中。</p>
+    <p class="rband__txt" data-reveal>未経験OK！先輩ディーラーが基本から丁寧に教えます。<br>ただいまディーラーを募集中。</p>
     <div class="btns" style="justify-content:flex-start" data-reveal><a class="btn w" href="{{P}}recruit/">募集要項を見る</a></div>
   </div>
 </section>
@@ -493,7 +483,7 @@ def top():
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 '''
     layout("", "立川のアミューズメントカジノバー jokeR（ジョーカー）｜立川駅南口 徒歩3分",
-           "立川駅南口徒歩3分のアミューズメントカジノバー jokeR（ジョーカー）。ブラックジャック・バカラ・ポーカー（テキサス・ホールデム）・ルーレットを、資格を持ったディーラーが基本から丁寧に解説。初心者の方は無料で講習を受けられます。",
+           "立川駅南口徒歩3分のアミューズメントカジノバー jokeR（ジョーカー）。ブラックジャック・バカラ・ポーカー（テキサス・ホールデム）を、ディーラーが基本から丁寧に解説。初心者の方は無料で講習を受けられます。",
            body, top=True)
 
 def access_block():
@@ -533,8 +523,8 @@ def beginner():
       <h2 class="h2" data-reveal>初心者講習は無料 <small>FREE LESSON</small></h2>
       <ol class="lesson__steps lesson__steps--row" data-reveal>
         <li><b>01</b><span>講習は無料<small>初心者のお客様は、無料で講習を受けられます。</small></span></li>
-        <li><b>02</b><span>ディーラーが基本から<small>ディーラー講師の資格を持ったディーラーが、ゲームの流れや遊び方をご案内します。</small></span></li>
-        <li><b>03</b><span>覚えたら、そのまま遊べる<small>ブラックジャック・バカラ・ポーカー・ルーレットから選べます。</small></span></li>
+        <li><b>02</b><span>ディーラーが基本から<small>ゲームの流れや遊び方を、ディーラーが隣で一つずつご案内します。</small></span></li>
+        <li><b>03</b><span>覚えたら、そのまま遊べる<small>ブラックジャック・バカラ・ポーカーから選べます。</small></span></li>
       </ol>
     </div>
 
@@ -550,8 +540,8 @@ def beginner():
     <div class="block">
       <h2 class="h2" data-reveal>はじめての方におすすめ <small>PLAN</small></h2>
       <div class="fd__info" style="margin-top:0">
-        <a class="fd__card bplan" href="{{P}}system/#student" data-reveal><h3>STUDENT<small>期間限定　学割</small></h3><p class="big">平日19時まで・22歳以下　<em>2,000円</em>で10,000 Point＋ワンドリンク</p><span class="pk__go">MORE <i>→</i></span></a>
-        <a class="fd__card bplan" href="{{P}}system/#ladies" data-reveal data-delay=".1"><h3>LADIES<small>女性限定</small></h3><p class="big"><em>2,000円</em>で10,000 Point＋飲み放題。女性ひとりでも、お友だちとでも。</p><span class="pk__go">MORE <i>→</i></span></a>
+        <a class="fd__card bplan" href="{{P}}system/#discount" data-reveal><h3>STUDENT<small>学生割引</small></h3><p class="big">カジュアルマッチが100BB <em>2,000円</em>、200BB <em>3,000円</em>。</p><span class="pk__go">MORE <i>→</i></span></a>
+        <a class="fd__card bplan" href="{{P}}system/#discount" data-reveal data-delay=".1"><h3>LADIES<small>女性割引</small></h3><p class="big">カジュアルマッチが100BB <em>2,000円</em>から。女性ひとりでも、お友だちとでも。</p><span class="pk__go">MORE <i>→</i></span></a>
       </div>
       <p class="notice" style="margin-top:24px">当店はゲームカジノのため、換金や景品交換は行っておりません。</p>
     </div>
@@ -569,7 +559,7 @@ def beginner():
     </div>
   </div>
 </section>'''
-    layout("beginner/", "はじめての方へ｜初心者講習 無料", "立川 jokeR（ジョーカー）がはじめての方へ。初心者のお客様は、在籍ディーラーの講習を無料で受けられます。大学生や女性のお客様も多いアミューズメントカジノバーです。学割・女性限定プランもご用意。", body, og="img/photo/store-welcome.jpg")
+    layout("beginner/", "はじめての方へ｜初心者講習 無料", "立川 jokeR（ジョーカー）がはじめての方へ。初心者のお客様は、在籍ディーラーの講習を無料で受けられます。大学生や女性のお客様も多いアミューズメントカジノバーです。学生・女性割引もご用意。", body, og="img/photo/store-welcome.jpg")
 
 # ===================================================== SYSTEM
 def system():
@@ -579,29 +569,29 @@ def system():
     <div class="block">
       <h2 class="h2" data-reveal>料金システム <small>PRICE</small></h2>
       <div class="price-grid">
-        <div class="ptable" data-reveal><div class="ptable__head"><h3>新規購入料金</h3></div>
-          <table><tr><th>料金</th><th>チップ</th></tr><tr><td class="yen">¥3,000</td><td class="pt">10,000<small>Point</small></td></tr><tr><td class="yen">¥5,500</td><td class="pt">20,000<small>Point</small></td></tr><tr><td class="yen">¥10,000</td><td class="pt">40,000<small>Point</small></td></tr></table></div>
-        <div class="ptable dark" data-reveal data-delay=".1"><div class="ptable__head"><h3>引き出し料金</h3></div>
-          <table><tr><th>料金</th><th>チップ</th></tr><tr><td class="yen" style="font-size:22px">初回引き出し<br>¥2,500</td><td class="pt">20,000<small>Point以下</small></td></tr><tr><td class="yen" style="font-size:22px">2回目以降引き出し<br>¥1,500</td><td class="pt">20,000<small>Point以下</small></td></tr></table></div>
-        <div class="ptable gold" id="student" data-reveal><div class="ptable__head"><h3>期間限定　学割</h3><small>平日19時まで・22歳以下</small></div>
-          <table><tr><th>料金</th><th>チップ</th></tr><tr><td class="yen">¥2,000</td><td class="pt">10,000<small>Point</small><br><span class="tag">ワンドリンク付</span></td></tr><tr><td class="yen">¥3,000</td><td class="pt">20,000<small>Point</small><br><span class="tag">ワンドリンク付</span></td></tr><tr><td class="yen" style="font-size:22px">初回引き出し<br>¥2,500</td><td class="pt">20,000<small>Point以下</small><br><span class="tag">ワンドリンク付</span></td></tr></table></div>
-        <div class="ptable pink" id="ladies" data-reveal data-delay=".1"><div class="ptable__head"><h3>女性限定</h3><small>LADIES</small></div>
-          <table><tr><th>料金</th><th>チップ</th></tr><tr><td class="yen">¥2,000</td><td class="pt">10,000<small>Point</small><br><span class="tag">飲み放題付</span></td></tr><tr><td class="yen">¥3,000</td><td class="pt">20,000<small>Point</small><br><span class="tag">飲み放題付</span></td></tr><tr><td class="yen" style="font-size:22px">初回引き出し<br>¥2,500</td><td class="pt">20,000<small>Point以下</small><br><span class="tag">ワンドリンク付</span></td></tr></table></div>
+        <div class="ptable" id="rank" data-reveal><div class="ptable__head"><h3><span class="nw">ランクマッチ</span>　<span class="nw">チップ購入</span></h3><small>RANK MATCH</small></div>
+          <table><tr><th>チップ</th><th>料金</th></tr><tr><td class="pt">100<small>BB</small></td><td class="yen">¥3,000</td></tr><tr><td class="pt">200<small>BB</small></td><td class="yen">¥5,000</td></tr><tr><td class="pt">400<small>BB</small></td><td class="yen">¥8,500</td></tr></table></div>
+        <div class="ptable dark" data-reveal data-delay=".1"><div class="ptable__head"><h3><span class="nw">ランクマッチ</span>　<span class="nw">引き出し</span></h3><small>お預けのチップを引き出して、続きから</small></div>
+          <table><tr><th>チップ</th><th>料金</th></tr><tr><td class="pt">100<small>BB</small></td><td class="yen">¥2,000</td></tr><tr><td class="pt">200<small>BB</small></td><td class="yen">¥3,000</td></tr><tr><td class="pt">300<small>BB</small></td><td class="yen">¥4,000</td></tr><tr><td class="pt">400<small>BB</small></td><td class="yen">¥5,000</td></tr></table></div>
+        <div class="ptable gold" id="casual" data-reveal><div class="ptable__head"><h3>カジュアルマッチ</h3><small>気軽に遊びたい方・はじめての方に</small></div>
+          <table><tr><th>チップ</th><th>料金</th></tr><tr><td class="pt">100<small>BB</small></td><td class="yen">¥2,500</td></tr><tr><td class="pt">200<small>BB</small></td><td class="yen">¥4,500</td></tr><tr><td class="pt">400<small>BB</small></td><td class="yen">¥7,500</td></tr></table></div>
+        <div class="ptable pink" id="discount" data-reveal data-delay=".1"><div class="ptable__head"><h3>学生・女性割引</h3><small>カジュアルマッチ限定</small></div>
+          <table><tr><th>チップ</th><th>料金</th></tr><tr><td class="pt">100<small>BB</small></td><td class="yen">¥2,000</td></tr><tr><td class="pt">200<small>BB</small></td><td class="yen">¥3,000</td></tr></table></div>
       </div>
     </div>
 
-    <div class="box lesson__note" data-reveal style="margin:-10px 0 60px"><p class="pop" style="font-size:20px">はじめての方は、講習<em>無料</em>！</p><p style="margin-top:8px">ルールを知らなくても大丈夫。初心者の方は、在籍ディーラーの講習を無料で受けられます。</p></div>
+    <div class="box lesson__note" data-reveal style="margin:30px 0 60px"><p class="pop" style="font-size:20px">はじめての方は、講習<em>無料</em>！</p><p style="margin-top:8px">ルールを知らなくても大丈夫。初心者の方は、在籍ディーラーの講習を無料で受けられます。</p></div>
 
     <div class="block" id="bar">
-      <h2 class="h2" data-reveal>ご飲食のみご利用の場合 <small>BAR COUNTER</small></h2>
+      <h2 class="h2" data-reveal>バーのみご利用の場合 <small>BAR COUNTER</small></h2>
       <div class="party" style="align-items:start">
         <figure class="wipe stripe tint-red" style="margin:0;--wipe:var(--red)"><img src="{{P}}{IMG['bar']}" alt="バーカウンター" loading="lazy"></figure>
         <div data-reveal>
           <p class="pop" style="font-size:clamp(22px,2.6vw,30px)">バーカウンターのみの<br>ご利用もOK！</p>
           <p style="margin-top:14px">カジノゲームでのご遊戯をされない方も、バーカウンターのみのご利用が可能です。</p>
           <p class="mall-price" style="margin:12px 0">1時間 ¥1,000 ＋ ワンドリンク制</p>
-          <p>当店でしか味わえないこだわりの食材を使った料理や、定番からとっておきのお酒まで豊富にご用意しています。</p>
-          <div class="btns" style="justify-content:flex-start;margin-top:24px"><a class="btn-line" href="{{P}}menu/"><span>MENU<small>フード・ドリンクメニュー</small></span></a></div>
+          <p>定番のハイボールからとっておきのウイスキー、焼酎、カクテルまで、お酒を豊富にご用意しています。<span class="note" style="display:block;margin-top:6px">※現在、フードのご用意はございません。</span></p>
+          <div class="btns" style="justify-content:flex-start;margin-top:24px"><a class="btn-line" href="{{P}}menu/"><span>MENU<small>ドリンクメニュー</small></span></a></div>
         </div>
       </div>
     </div>
@@ -624,7 +614,7 @@ def system():
     </div>
   </div>
 </section>'''
-    layout("system/", "料金システム", "立川 jokeR の料金システム。新規購入料金・引き出し料金・学割（平日19時まで／22歳以下）・女性限定プラン、バーカウンターのみのご利用、利用規約のご案内。", body)
+    layout("system/", "料金システム", "立川 jokeR の料金システム。ランクマッチ（チップ購入・引き出し）、カジュアルマッチ、学生・女性割引、バーカウンターのみのご利用、利用規約のご案内。", body)
 
 # ===================================================== MENU
 def menu():
@@ -633,43 +623,30 @@ def menu():
         return f'<div class="mcat" data-reveal><h3>{en}<small>{jp}</small></h3>{f"<p class=cap>{cap}</p>" if cap else ""}{inner}</div>'
     def allp(price, names): return f'<p class="mall-price">ALL {price}</p><div class="mall">' + "".join(f"<span>{n}</span>" for n in names) + "</div>"
     drink = "".join([
-      cat("HIGHBALL / WHISKY","ハイボール／ウイスキー", rows([("ジムビーム・ハイボール","800円"),("角ハイボール","800円"),("サントリーワールドウイスキー碧Ao","1,000円"),("JACK DANIEL’S","900円"),("富士山麓","1,000円"),("NIKKA session","1,000円"),("白州","1,500円"),("響 JAPANESE HARMONY","1,500円"),("竹鶴","1,500円"),("I.W.HARPER","1,500円"),("白州12年","4,500円")])),
-      cat("BEER","ビール", rows([("ザ・プレミアム・モルツ","800円"),("コロナビール","800円")]) + '<p class="cap" style="margin-top:10px">ビアカクテル</p>' + rows([("シャンディガフ","800円"),("カシスビア","800円"),("カンパリビア","800円")]) + '<p class="cap" style="margin-top:10px">ノンアルコールビールテイスト飲料</p>' + rows([("ノンアルコールビール","700円")])),
-      cat("SOUR","サワー", rows([("レモンサワー","800円"),("ゆずサワー","800円"),("アセロラサワー","800円"),("ウーロンハイ","800円"),("緑茶ハイ","800円"),("ジャスミン茶ハイ","800円"),("紅茶ハイ","800円")])),
-      cat("PLUM WINE","梅酒", rows([("梅酒","800円")]), "※ロック・ソーダ割からお選びください。"),
-      cat("SHOCHU","焼酎", rows([("いいちこ（麦）","800円"),("吉四六（麦）","800円"),("百年の孤独（麦）","1,200円"),("黒霧島（芋）","800円"),("富乃宝山（芋）","900円"),("鍛高譚（紫蘇）","800円")]), "※ロック・水割・お湯割からお選びください。"),
-      cat("WINE","ワイン", rows([("グラスワイン（赤・白）","ALL 800円"),("ボトルワイン","ASK"),("シャンパン","ASK")])),
-      cat("COCKTAIL","カクテル", allp("800円", ["ジンバック","ジンライム","ウォッカトニック","モスコミュール","スクリュードライバー","ラムトニック","ラムコーラ","カシスソーダ","カシスオレンジ","カシスグレープフルーツ","カシスウーロン","マリブコーラ","マリブオレンジ","マリブミルク","アマレットジンジャー","アマレットミルク","カルーアミルク"])),
+      cat("HIGHBALL / WHISKY","ハイボール／ウイスキー", rows([("角ハイボール","800円")]) + '<p class="cap" style="margin-top:10px">PREMIUM WHISKY</p>' + rows([("響 JAPANESE HARMONY","1,500円"),("JACK DANIEL’S","900円"),("碧 Ao","1,000円"),("富士山麓","1,000円"),("NIKKA session","1,000円"),("白州","1,500円"),("竹鶴","1,500円"),("I.W.HARPER","1,500円")])),
+      cat("SHOCHU","焼酎", rows([("いいちこ（麦）","800円"),("吉四六（麦）","800円"),("黒霧島（芋）","800円"),("富乃宝山（芋）","800円"),("鳥飼","800円")]), "※ロック・水割りからお選びください。"),
+      cat("BEER","ビール", rows([("ザ・プレミアム・モルツ","800円"),("コロナビール（瓶）","800円"),("シャンディガフ","800円"),("カシスビア","800円"),("カンパリビア","800円")])),
+      cat("UMESHU","梅酒", rows([("梅酒","800円")])),
+      cat("SOUR","サワー", allp("800円", ["レモンサワー","ゆずサワー","アセロラサワー","ウーロンハイ","緑茶ハイ","ジャスミン茶ハイ","紅茶ハイ"])),
+      cat("COCKTAIL","カクテル", allp("800円", ["ジントニック","ジンライム","ウォッカトニック","モスコミュール","スクリュードライバー","ラムトニック","ラムコーク","ラムソーダ","カシスソーダ","カシスオレンジ","カシスグレープフルーツ","カシスウーロン","マリブコーク","マリブオレンジ"])),
       cat("SHOT","ショット", rows([("テキーラ","1,000円"),("イエーガーマイスター","1,000円")])),
-      cat("SOFT DRINK","ソフトドリンク", allp("600円", ["ウーロン茶","緑茶","ジャスミン茶","コーラ","ジンジャーエール","オレンジジュース","グレープフルーツジュース","リンゴジュース","アセロラジュース","コーヒー","紅茶","ミルクティー"])),
+      cat("SOFT DRINK","ソフトドリンク", allp("600円", ["ウーロン茶","緑茶","ジャスミン茶","コーラ","ジンジャーエール（甘口・辛口）","リンゴジュース","オレンジジュース","アセロラジュース","グレープフルーツジュース","コーヒー","紅茶（無糖・加糖）","ミルクティー","ミネラルウォーター","レッドブル"])),
+      cat("CAST DRINK","キャストドリンク", rows([("キャストドリンク","1,000円"),("キャストショット","1,500円")])),
     ])
-    body = phead("FOOD DRINK", "フード・ドリンク", "lamp", ["MENU"], "tint-gold") + f'''
+    body = phead("DRINK MENU", "ドリンク", "lamp", ["MENU"], "tint-gold") + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <div class="block">
-      <h2 class="h2" data-reveal>FOOD MENU <small>フード</small></h2>
-      <div class="fd__grid" style="margin-bottom:34px">
-        <figure class="fd__a wipe"><img src="{{P}}{IMG['pasta']}" alt="パスタ" loading="lazy"></figure>
-        <figure class="fd__b wipe"><img src="{{P}}{IMG['pizza']}" alt="ピザ" loading="lazy"></figure>
-        <figure class="fd__c wipe"><img src="{{P}}{IMG['sausage']}" alt="ソーセージ" loading="lazy"></figure>
-        <figure class="fd__d wipe"><img src="{{P}}{IMG['cheese']}" alt="チーズの盛り合わせ" loading="lazy"></figure>
-        <figure class="fd__e wipe"><img src="{{P}}{IMG['veg']}" alt="野菜スティック" loading="lazy"></figure>
-      </div>
-      <div class="fd__info" style="margin-top:0">
-        <div class="fd__card" data-reveal><h3>MAIN<small>メイン</small></h3><p class="big">日替わりで当店自慢の<em>無料フード</em>をご用意しております。</p><p class="note">メニューはご来店いただいてからのお楽しみです。一部のメニューはXでもご紹介している場合がございます。</p></div>
-        <div class="fd__card" data-reveal data-delay=".1"><h3>FRIED FOOD<small>揚げ物</small></h3><div class="mrow" style="margin-top:10px"><b>からあげ</b><em>500円</em></div></div>
-      </div>
-    </div>
-    <div class="block">
       <h2 class="h2" data-reveal>DRINK MENU <small>ドリンク</small></h2>
-      <div class="ptable gold" data-reveal style="max-width:560px;margin-bottom:40px"><div class="ptable__head"><h3>飲み放題プラン 2h</h3></div>
-        <table><tr><th>アルコール</th><td class="yen">¥2,500</td></tr><tr><th>ソフトドリンク</th><td class="yen">¥2,000</td></tr></table></div>
+      <div class="ptable gold" data-reveal style="max-width:560px;margin-bottom:16px"><div class="ptable__head"><h3>飲み放題 2時間</h3></div>
+        <table><tr><th>アルコール込み</th><td class="yen">¥2,500</td></tr><tr><th>ソフトドリンクのみ</th><td class="yen">¥2,000</td></tr></table></div>
+      <p class="note" data-reveal style="margin-bottom:40px">1杯ずつのご注文は、アルコールドリンク 800円〜／ソフトドリンク 600円。※現在、フードのご用意はございません。</p>
       <div class="mcols">{drink}</div>
       <p class="note" style="margin-top:10px">＜表示価格は全て税込＞</p>
     </div>
   </div>
 </section>'''
-    layout("menu/", "フード・ドリンクメニュー", "立川 jokeR のフード・ドリンクメニュー。日替わりの無料フード、からあげ、飲み放題プラン（2h）、ハイボール・ウイスキー・ビール・サワー・焼酎・ワイン・カクテルなど。", body, og="img/photo/drink-whisky.jpg")
+    layout("menu/", "ドリンクメニュー", "立川 jokeR のドリンクメニュー。飲み放題プラン（2時間）、ハイボール・ウイスキー・焼酎・ビール・梅酒・サワー・カクテル・ショット・ソフトドリンクなど。", body, og="img/photo/drink-whisky.jpg")
 
 # ===================================================== GAMES
 GSUB = [("casino-games/","ゲーム解説一覧"),("casino-games/black-jack/","ブラックジャック"),("casino-games/baccarat/","バカラ"),("casino-games/texas-holdem/","テキサス・ホールデム")]
@@ -687,7 +664,6 @@ def games():
     <h2 class="h2" data-reveal>ゲーム解説 <small>HOW TO PLAY</small></h2>
     <div class="overview">{cards_html}</div>
     <div class="box lesson__note" style="margin-top:30px" data-reveal><p class="pop" style="font-size:20px">はじめての方は、講習<em>無料</em>！</p><p style="margin-top:8px">ここで読んでおかなくても大丈夫。初心者の方は、店内で在籍ディーラーの講習を無料で受けられます。ルールを忘れてしまった方も、お気軽にお声がけください。</p></div>
-    <div class="box" style="margin-top:20px" data-reveal><p class="pop" style="font-size:20px">ルーレットもあります！</p><p style="margin-top:8px">店内ではルーレットでのご遊戯もお楽しみいただけます。遊び方はディーラーにお気軽にお尋ねください。</p></div>
     <p class="notice" style="margin-top:24px">当店はゲームカジノのため、換金や景品交換は行っておりません。</p>
     {subnav("casino-games/")}
   </div>
@@ -827,7 +803,7 @@ def dealer():
 
 # ===================================================== ACCESS
 def access():
-    body = phead("ACCESS", "アクセス", "barrl", ["ACCESS"]) + f'''
+    body = phead("ACCESS", "アクセス", "barsolo", ["ACCESS"]) + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <h2 class="h2" data-reveal>店舗情報 <small>SHOP INFO</small></h2>
@@ -839,12 +815,12 @@ def access():
 
 # ===================================================== RECRUIT
 def recruit():
-    body = phead("RECRUIT", "キャスト・スタッフ募集", "welcome", ["RECRUIT"], "tint-red", video=True, big=("ディーラー|募集！", '未経験 <em>OK</em>')) + f'''
+    body = phead("RECRUIT", "ディーラー募集", "welcome", ["RECRUIT"], "tint-red", video=True, big=("ディーラー|募集！", '未経験 <em>OK</em>')) + f'''
 <section class="sec" style="padding-top:50px">
   <div class="wrap">
     <div class="block">
       <p class="pop" data-reveal style="font-size:clamp(24px,3.6vw,42px);text-align:center">おしゃれな空間で、<br class="sp">やり甲斐のある仕事を<br>してみませんか？</p>
-      <p data-reveal style="text-align:center;margin-top:16px">アミューズメントカジノ jokeR では、スタッフを募集しております。</p>
+      <p data-reveal style="text-align:center;margin-top:16px">アミューズメントカジノ jokeR では、ただいまディーラーを募集しております。</p>
     </div>
     <div class="msg msg--rev block" data-reveal>
       <figure class="msg__photo"><img src="{{P}}{IMG['welcome']}" alt="jokeRで働く女性ディーラー" style="object-position:50% 20%"><span class="ovtxt">ピアス・ネイル・<br>髪色<em>自由！</em><br>週1回から<em>OK</em></span></figure>
@@ -852,28 +828,26 @@ def recruit():
         <span class="neon lesson__neon">Join us!</span>
         <p class="lesson__kicker">DEALER WANTED</p>
         <h2 class="lesson__h">未経験から、<br><em>ディーラー</em>デビュー。</h2>
-        <p class="lesson__lead">カードを触ったことがなくても大丈夫。資格を持った当店講師が、基本から丁寧に教えます。</p>
+        <p class="lesson__lead">カードを触ったことがなくても大丈夫。先輩ディーラーが、カードの配り方からゲームの進め方まで、基本から丁寧に教えます。</p>
         <p class="lesson__lead">ピアス・ネイル・髪色も自由。週1回からOKです。最近は大学生や女性のお客様のご来店も多く、明るい雰囲気のお店です。</p>
       </div>
     </div>
     <div class="block">
       <h2 class="h2" data-reveal>時給 <small>JOBS</small></h2>
-      <div class="jobs">
-        <div class="job" data-reveal><h3>ディーラー</h3><p class="pay">1,300<small>円〜</small></p><p>能力により昇給可能。未経験可／経験者優遇</p><p class="note" style="margin-top:10px">★ディーラー経験者優遇！未経験者でも資格を持った当店講師が丁寧に教えます。</p></div>
-        <div class="job" data-reveal data-delay=".1"><h3>ホールスタッフ</h3><p class="pay">1,300<small>円</small></p><p>研修中 1,200円</p><p class="note" style="margin-top:10px">★食事やドリンクを運んだりするウェイトレス業務になります。</p></div>
-        <div class="job" data-reveal data-delay=".2"><h3>キッチン</h3><p class="pay">1,300<small>円</small></p><p>研修中 1,200円</p><p class="note" style="margin-top:10px">★キッチン経験者優遇！未経験者でも当店スタッフがしっかり指導します。</p></div>
+      <div class="jobs jobs--one">
+        <div class="job" data-reveal><h3>ディーラー</h3><p class="pay">1,300<small>円〜</small></p><p>能力により昇給可能。未経験可／経験者優遇</p><p class="note" style="margin-top:10px">★ディーラー経験者優遇！未経験の方も、先輩ディーラーが丁寧に教えます。</p></div>
       </div>
     </div>
     <div class="block">
       <h2 class="h2" data-reveal>勤務条件 <small>CONDITIONS</small></h2>
-      <ul class="tags" data-reveal><li>定休：月曜日</li><li>週1回からOK</li><li>土日祝出勤できる方優遇</li><li>14:00〜24:00（内4時間から）</li><li>交通費応相談</li></ul>
+      <ul class="tags" data-reveal><li>平日 17:00〜23:00</li><li>土日祝 15:00〜23:00</li><li>定休日なし</li><li>週1回からOK</li><li>土日祝出勤できる方優遇</li><li>交通費応相談</li></ul>
       <h2 class="h2" style="margin-top:50px" data-reveal>待遇 <small>BENEFITS</small></h2>
-      <ul class="tags" data-reveal><li>ノルマ一切無し</li><li>終電考慮します</li><li>女性スタッフ制服貸与</li><li>女性フロアスタッフのみ体験入店有</li><li>ピアス・ネイルOK</li><li>髪色自由</li><li>〜40歳まで応募可能</li><li>フリーター歓迎</li></ul>
+      <ul class="tags" data-reveal><li>ノルマ一切無し</li><li>終電考慮します</li><li>女性スタッフ制服貸与</li><li>ピアス・ネイルOK</li><li>髪色自由</li><li>〜40歳まで応募可能</li><li>フリーター歓迎</li></ul>
       <p class="note" style="margin-top:12px">※詳しくはお問い合わせください。</p>
     </div>
     <div class="block">
       <h2 class="h2" data-reveal>応募方法 <small>ENTRY</small></h2>
-      <p data-reveal>当店ではスタッフを募集しております。ご興味のある方はご連絡ください。メールでのお問い合わせもお待ちしております。</p>
+      <p data-reveal>当店ではディーラーを募集しております。ご興味のある方はご連絡ください。メールでのお問い合わせもお待ちしております。</p>
       <div class="cways" style="margin-top:20px">
         <div class="cway" data-reveal><h3>お電話（店舗）</h3><a class="v" href="tel:{TEL}">{TEL}</a></div>
         <div class="cway" data-reveal data-delay=".1"><h3>メール</h3><a class="v s" href="mailto:{MAIL}?subject=%E6%B1%82%E4%BA%BA%E3%81%B8%E3%81%AE%E5%BF%9C%E5%8B%9F">{MAIL}</a></div>
@@ -881,7 +855,7 @@ def recruit():
     </div>
   </div>
 </section>'''
-    layout("recruit/", "キャスト・スタッフ募集", "立川 jokeR のスタッフ募集。ディーラー・ホールスタッフ・キッチン。未経験OK、資格を持った講師が丁寧に指導します。", body)
+    layout("recruit/", "ディーラー募集", "立川 jokeR のディーラー募集。未経験OK、先輩ディーラーが基本から丁寧に教えます。平日17〜23時・土日祝15〜23時、週1回からOK。", body)
 
 # ===================================================== CONTACT
 def contact():
@@ -889,7 +863,7 @@ def contact():
 <section class="sec" style="padding-top:50px">
   <div class="wrap-s">
     <div class="block">
-      <p data-reveal>お問い合わせは、お電話・メール・お問い合わせフォームにてお受けしております。なお、ご予約や貸切のご相談もお受けしております。まずは、お問い合わせください。</p>
+      <p data-reveal>お問い合わせは、お電話・メール・お問い合わせフォームにてお受けしております。なお、貸し卓のご予約はお電話にて承っております（お店全体の貸切は行っておりません）。</p>
       <div class="cways" style="margin-top:26px">
         <div class="cway" data-reveal><h3>お電話でのお問い合わせ</h3><a class="v" href="tel:{TEL}">{TEL}</a><p class="note">受付：営業時間内</p></div>
         <div class="cway" data-reveal data-delay=".1"><h3>メールでのお問い合わせ</h3><a class="v s" href="mailto:{MAIL}">{MAIL}</a><p class="note">受付：24時間365日</p></div>
@@ -910,7 +884,7 @@ def contact():
     </div>
   </div>
 </section>'''
-    layout("contact/", "お問い合わせ・ご予約", "立川 jokeR へのお問い合わせ・ご予約・貸切のご相談。お電話・メール・公式LINE・フォームで受け付けています。", body)
+    layout("contact/", "お問い合わせ・ご予約", "立川 jokeR へのお問い合わせ。貸し卓のご予約はお電話で。お電話・メール・公式LINE・フォームで受け付けています。", body)
 
 def notfound():
     body = f'''<section class="sec" style="min-height:80vh;display:grid;place-items:center;text-align:center"><div class="wrap">
